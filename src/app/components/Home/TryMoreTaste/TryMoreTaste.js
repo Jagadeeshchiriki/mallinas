@@ -127,6 +127,7 @@ export default function TryMoreTaste() {
 
   const handlePointerDown = (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.target.closest('button, a, input, select, textarea')) return;
     const track = trackRef.current;
     if (!track) return;
 
@@ -178,7 +179,8 @@ export default function TryMoreTaste() {
   const handleAddToCart = (item, e) => {
     e.stopPropagation();
     if (dragRef.current.moved) return;
-    const numericPrice = Number.parseFloat(item.price.replace(/[^0-9.]/g, '')) || 200;
+    const priceMatch = item.price.match(/\d+(?:\.\d+)?/);
+    const numericPrice = priceMatch ? Number.parseFloat(priceMatch[0]) : 200;
     addItem({
       id: item.id,
       name: item.name,

@@ -99,7 +99,7 @@ export default function CartDrawer() {
                     <div className={styles.itemTopRow}>
                       <h3 className={styles.itemName}>{item.name}</h3>
                       <span className={styles.itemPrice}>
-                        ₹{item.priceVal * item.quantity}
+                        ₹{(item.priceVal * item.quantity).toFixed(2)}
                       </span>
                     </div>
 
@@ -159,13 +159,13 @@ export default function CartDrawer() {
               <span>Estimated total</span>
             </div>
             <div className={styles.totalAmount}>
-              <span>₹{subtotal}</span>
+              <span>₹{subtotal.toFixed(2)}</span>
             </div>
           </div>
 
           {checkoutNotice && (
             <p className={styles.checkoutNotice}>
-              Thank you! Redirecting or preparing your order of ₹{subtotal}.
+              Thank you! Redirecting or preparing your order of ₹{subtotal.toFixed(2)}.
             </p>
           )}
 
