@@ -3,7 +3,7 @@
   --scroll-front: 0px;
   overflow: visible;
   background: var(--color-cream);
-  color: #3D2C1B;
+  color: #272424;
 }
 
 .inner {
@@ -83,13 +83,13 @@
 
 .content h2 {
   margin-bottom: clamp(2rem, 4vw, 3.75rem);
-  color: #3D2C1B;
-  font-family: var(--font-bebas-neue), var(--font-heading);
-  font-size: clamp(4.5rem, 7.8vw, 8.5rem);
+  color: #272424;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.2vw, 4.5rem);
   font-weight: 400;
-  line-height: 0.86;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .reasonList {
@@ -114,9 +114,9 @@
 }
 
 .reasonList p {
-  color: #3D2C1B;
+  color: #000000;
   font-size: clamp(1rem, 1.3vw, 1.25rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.5;
   letter-spacing: -0.02em;
 }
@@ -162,7 +162,7 @@
   }
 
   .content h2 {
-    font-size: clamp(4.2rem, 17vw, 7.5rem);
+    font-size: clamp(2.5rem, 10vw, 4rem);
   }
 }
 

@@ -32,7 +32,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2.2rem, 3.8vw, 3.2rem);
   font-weight: 800;
-  color: #381E14;
+  color: #000000;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin: 0;
@@ -42,7 +42,7 @@
 .sectionSubtitle {
   font-family: var(--font-body);
   font-size: 1.05rem;
-  color: #6C5549;
+  color: #000000;
   line-height: 1.6;
   margin: 0;
 }
@@ -82,7 +82,7 @@
   font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
-  color: #5C453C;
+  color: #000000;
   cursor: pointer;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
 }
 
 .navBtn:hover {
-  color: #381E14;
+  color: #000000;
   background: rgba(56, 30, 20, 0.06);
 }
 
@@ -184,7 +184,7 @@
   font-family: var(--font-heading);
   font-size: clamp(1.4rem, 2.2vw, 1.95rem);
   font-weight: 800;
-  color: #381E14;
+  color: #000000;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
@@ -195,7 +195,7 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #7A5B4F;
+  color: #000000;
   border-left: 3px solid #E28C1C;
   padding-left: 0.75rem;
   margin: 0.2rem 0;
@@ -211,7 +211,7 @@
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.75;
-  color: #553D32;
+  color: #000000;
   margin: 0;
 }
 
@@ -239,14 +239,14 @@
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #381E14;
+  color: #000000;
 }
 
 .metricLbl {
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 600;
-  color: #7A5B4F;
+  color: #000000;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-top: 2px;

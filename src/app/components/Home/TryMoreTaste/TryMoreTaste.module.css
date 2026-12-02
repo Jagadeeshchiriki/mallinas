@@ -1,14 +1,14 @@
 .section {
   background-color: #FFFFFF;
   padding: clamp(3.5rem, 6vw, 5.5rem) 0;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
 }
 
 .container {
-  max-width: 1500px;
+  max-width: none;
   margin: 0 auto;
-  padding: 0 clamp(0.25rem, 0.75vw, 0.75rem);
+  padding: 0 clamp(1rem, 3vw, 4rem);
 }
 
 .heading {
@@ -16,45 +16,47 @@
   font-size: clamp(2.65rem, 4.9vw, 4rem);
   font-weight: 400;
   line-height: 1.05;
-  color: #381E14;
+  color: #292828;
   text-align: center;
   text-transform: capitalize;
   margin: 0 0 clamp(2rem, 3.5vw, 3rem);
   letter-spacing: -0.01em;
 }
 
-/* Draggable product carousel */
+/* Horizontally scrollable product row */
 .carouselWrapper {
   position: relative;
 }
 
 .track {
   display: flex;
-  gap: 24px;
+  gap: 0.5rem;
   width: 100%;
-  padding: 0.5rem 4px 1rem;
+  padding: 0.5rem 4px 1.25rem;
   overflow-x: auto;
+  overflow-y: visible;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;
-}
-
-.track::-webkit-scrollbar {
-  display: none;
+  user-select: none;
 }
 
 .track:active {
   cursor: grabbing;
 }
 
+.track::-webkit-scrollbar {
+  display: none;
+}
+
 /* ========================================================
    Product Card
    ======================================================== */
 .card {
-  flex: 0 0 clamp(340px, 27vw, 390px);
-  min-width: 340px;
+  flex: 0 0 clamp(270px, 18vw, 354px);
+  min-width: 270px;
   scroll-snap-align: start;
   background: transparent;
   border-radius: 0;
@@ -64,7 +66,6 @@
   flex-direction: column;
   gap: 0.9rem;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  user-select: none;
 }
 
 .card:hover {
@@ -75,7 +76,7 @@
 .imgWrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1.08;
+  aspect-ratio: 1 / 1;
   height: auto;
   background: #F5F1EC;
   overflow: hidden;
@@ -121,7 +122,7 @@
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 1.02rem;
   font-weight: 700;
-  color: #2F1B12;
+  color: #000000;
   margin: 0;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -150,12 +151,24 @@
 
 /* Subtitle */
 .productSubtitle {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 0.8rem;
-  color: #7A6357;
+  color: #000000;
   line-height: 1.45;
   margin: 0.45rem 0 1rem;
   min-height: 2.2em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.productSubtitle:hover,
+.productSubtitle:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Bottom Row */
@@ -171,8 +184,8 @@
 .price {
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
   font-size: 1.08rem;
-  font-weight: 700;
-  color: #C84F35;
+  font-weight: 500;
+  color: #000000;
   letter-spacing: -0.01em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -181,9 +194,9 @@
 
 /* Add To Cart Button */
 .cartBtn {
-  background: #42261C;
-  color: #FFFFFF;
-  border: none;
+  background: #FFFFFF;
+  color: #000000;
+  border: 1px solid #000000;
   border-radius: 9999px;
   padding: 0.55rem 0.95rem;
   font-family: var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
@@ -194,15 +207,17 @@
   align-items: center;
   gap: 0.45rem;
   transition: all 0.25s ease;
-  box-shadow: 0 2px 8px rgba(66, 38, 28, 0.2);
+  box-shadow: none;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .cartBtn:hover {
-  background: #5B3527;
+  background: #F2F2F2;
+  color: #000000;
+  border-color: #000000;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(66, 38, 28, 0.3);
+  box-shadow: none;
 }
 
 .cartBtn:active {
@@ -210,33 +225,38 @@
 }
 
 .cartBtnAdded {
-  background: #2E6A3B !important;
+  background: #F2F2F2 !important;
+  color: #000000;
+  border-color: #000000;
 }
 
-/* Pagination */
-.dotsWrapper {
+.viewAllWrap {
   display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.viewAllBtn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-top: 2rem;
+  min-width: 13.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  background: #000000;
+  color: #FFFFFF;
+  border: 1px solid #000000;
+  font-family: var(--font-body, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
-.dot {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #D4C6B7;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.dotActive {
-  width: 22px;
-  border-radius: 4px;
-  background: #9E7D6A;
+.viewAllBtn:hover,
+.viewAllBtn:focus-visible {
+  background: #FFFFFF;
+  color: #000000;
 }
 
 /* ========================================================
@@ -244,8 +264,8 @@
    ======================================================== */
 @media (max-width: 960px) {
   .card {
-    flex-basis: 48vw;
-    min-width: 330px;
+    flex-basis: min(42vw, 330px);
+    min-width: 280px;
   }
 }
 
@@ -255,12 +275,12 @@
   }
 
   .track {
-    gap: 18px;
+    gap: 0.75rem;
   }
 
   .card {
-    flex-basis: 88vw;
-    min-width: 280px;
+    flex-basis: 82vw;
+    min-width: 260px;
   }
 
   .heading {

@@ -2,14 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import groveImage from '../../../images/about/cacao-grove.jpg';
-import estateImage from '../../../images/about/chocolate-crafting.png';
-import craftImage from '../../../images/about/chocolate-estate.png';
+import groveImage from '../../../../../public/images/home/farmtoescape/canopy.png';
+import estateImage from '../../../../../public/images/about/openchocolated3.png';
+import craftImage from '../../../../../public/images/about/cocoacrop2.png';
+
 import styles from './ExperienceProposalsSection.module.css';
 
 const EXPERIENCES = [
   {
-    number: '01.',
+    id: 'cacao-grove',
     title: 'Walk the Cacao Grove',
     experience:
       'Step beneath the estate canopy, meet cacao at the tree, and learn how soil, shade, and patient farming shape every harvest.',
@@ -19,7 +20,7 @@ const EXPERIENCES = [
     alt: 'A ripe cacao pod growing in the Mallinas grove',
   },
   {
-    number: '02.',
+    id: 'chocolate-craft',
     title: 'Craft Your Own Chocolate',
     experience:
       'Follow cacao from roasted bean to finished bar as you temper, mould, and finish a chocolate creation of your own.',
@@ -29,7 +30,7 @@ const EXPERIENCES = [
     alt: 'Handcrafted Mallinas chocolate bars arranged on a work table',
   },
   {
-    number: '03.',
+    id: 'estate-tasting',
     title: 'The Estate Tasting Table',
     experience:
       'Slow down for a guided tasting that reveals the aromas, textures, and changing character of cacao across each recipe.',
@@ -127,7 +128,7 @@ export default function ExperienceProposalsSection() {
     <section ref={sectionRef} className={styles.section} aria-labelledby="experience-proposals-title">
       <div className={styles.headingWrap}>
         <h2 id="experience-proposals-title" className={styles.title}>
-          Discover<br />our<br />experiences
+          Discover Our Experiences
         </h2>
       </div>
 
@@ -139,7 +140,7 @@ export default function ExperienceProposalsSection() {
         <div className={styles.cardStage}>
           <div className={styles.cardStack}>
             {EXPERIENCES.map((experience) => (
-              <article key={experience.number} className={styles.card} data-experience-card>
+              <article key={experience.id} className={styles.card} data-experience-card>
                 <div className={styles.media}>
                   <Image
                     src={experience.image}
@@ -151,8 +152,6 @@ export default function ExperienceProposalsSection() {
                 </div>
 
                 <div className={styles.cardBody}>
-                  <p className={styles.number}>{experience.number}</p>
-
                   <div className={styles.titleRow}>
                     <h3>{experience.title}</h3>
                   </div>

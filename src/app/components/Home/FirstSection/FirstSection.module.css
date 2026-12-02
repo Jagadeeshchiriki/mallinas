@@ -15,7 +15,7 @@
   --facts-y: 40px;
   position: relative;
   height: 300vh;
-  color: #552b1f;
+  color: #000000;
   background: var(--color-cream);
 }
 
@@ -86,7 +86,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  color: #552b1f;
+  color: #000000;
   opacity: var(--title-opacity);
   transform: translateY(var(--title-y));
   will-change: transform, opacity;
@@ -108,7 +108,7 @@
   font-family: var(--font-bebas-neue), var(--font-heading), sans-serif;
   font-size: clamp(7rem, 19vw, 19rem);
   font-weight: 400;
-  color: #552b1f;
+  color: #000000;
   line-height: 0.7;
   letter-spacing: -0.035em;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
   padding: 0.5rem 0.85rem;
   border: 1px solid rgba(62, 39, 35, 0.26);
   border-radius: var(--radius-full);
-  color: #552b1f;
+  color: #000000;
   background: rgba(254, 247, 230, 0.8);
   backdrop-filter: blur(8px);
   font-size: 0.62rem;
@@ -188,7 +188,7 @@
   right: clamp(2rem, 7vw, 8rem);
   z-index: 5;
   width: min(37vw, 490px);
-  color: #552b1f;
+  color: #000000;
   opacity: var(--details-opacity);
   transform: translate3d(var(--story-x), calc(-50% + var(--story-y)), 0);
   will-change: transform, opacity;
@@ -208,7 +208,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.3vw, 4.8rem);
   font-weight: 600;
-  color: #552b1f;
+  color: #000000;
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
@@ -216,7 +216,7 @@
 .description {
   max-width: 41rem;
   margin: 1.5rem 0 0;
-  color: #6b4034;
+  color: #000000;
   font-size: clamp(0.9rem, 1.15vw, 1.05rem);
   line-height: 1.65;
 }
@@ -228,7 +228,7 @@
   margin-top: 1.75rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid currentColor;
-  color: #552b1f;
+  color: #000000;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -253,7 +253,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
-  color: #552b1f;
+  color: #000000;
   opacity: var(--finish-opacity);
   transform: translateY(var(--facts-y));
   will-change: transform, opacity;

@@ -22,7 +22,7 @@
   font-family: var(--font-heading);
   font-size: clamp(1.8rem, 2.8vw, 2.4rem);
   font-weight: 650;
-  color: #381E14;
+  color: #000000;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin: 0;
@@ -50,7 +50,7 @@
   border-radius: 3px;
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: #381E14;
+  color: #000000;
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -61,7 +61,7 @@
 }
 
 .inputField::placeholder {
-  color: #9C8578;
+  color: #000000;
   font-size: 0.9rem;
 }
 
@@ -96,7 +96,7 @@
   background-color: #FFFFFF;
   border: 1px solid #E28C1C;
   border-radius: 4px;
-  color: #381E14;
+  color: #000000;
   font-weight: 600;
   font-size: 0.95rem;
 }

@@ -19,7 +19,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2rem, 3.6vw, 2.85rem);
   font-weight: 500;
-  color: #381E14;
+  color: #000000;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   margin-bottom: 0.6rem;
@@ -28,7 +28,7 @@
 .sectionSubtitle {
   font-family: var(--font-body);
   font-size: 1.05rem;
-  color: #6A4E42;
+  color: #000000;
   letter-spacing: 0.02em;
 }
 
@@ -135,7 +135,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: #381E14;
+  color: #000000;
 }
 
 .viewAllLine {

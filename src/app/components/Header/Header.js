@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import logoImage from '../../images/home/logo.png';
 import whiteLogoImage from '../../images/home/logo_white.png';
+import { useCart } from '../../context/CartContext';
 import styles from './Header.module.css';
 
 const navLinks = [
@@ -17,6 +18,7 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const { openCart, totalCount } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -99,32 +101,9 @@ export default function Header() {
 
           {/* Header Action CTAs */}
           <div className={styles.navActions}>
-            <Link
-              href="/shop"
-              className={styles.headerActionBtn}
-              aria-label="Search products"
-              title="Search products"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="16.65" y1="16.65" x2="21" y2="21" />
-              </svg>
-            </Link>
-
-            <Link
-              href="/contact"
-              className={styles.headerActionBtn}
-              aria-label="Login or account support"
-              title="Login"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
-              </svg>
-            </Link>
-
-            <Link
-              href="/shop"
+            <button
+              type="button"
+              onClick={openCart}
               className={styles.headerActionBtn}
               aria-label="View shopping cart"
               title="Shopping cart"
@@ -134,7 +113,8 @@ export default function Header() {
                 <circle cx="19" cy="20" r="1" />
                 <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.55h7.95a2 2 0 0 0 1.95-1.56L21 7H6" />
               </svg>
-            </Link>
+              {totalCount > 0 && <span className={styles.cartBadge}>{totalCount}</span>}
+            </button>
 
             {/* Hamburger Button for Mobile */}
             <button

@@ -1,7 +1,7 @@
 .pageHero {
   position: relative;
-  padding: calc(var(--header-height) + var(--space-4xl)) 0 var(--space-4xl);
-  background: var(--color-cream);
+  padding: calc(var(--header-height) + var(--space-3xl)) 0 var(--space-md);
+  background: white;
   text-align: center;
   overflow: hidden;
 }
@@ -23,11 +23,11 @@
   align-items: center;
   gap: var(--space-sm);
   background: rgba(62, 39, 35, 0.08);
-  color: var(--color-chocolate);
+  color: #242121;
   padding: 0.5rem 1.2rem;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-lg);
   border: 1px solid rgba(62, 39, 35, 0.18);
@@ -46,13 +46,13 @@
 .pageHeroTitle {
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 5vw, 3.8rem);
-  font-weight: 800;
-  color: #381e14;
+  font-weight: 500;
+  color: #242222;
   margin-bottom: var(--space-md);
 }
 
 .pageHeroTitle span {
-  color: var(--color-chocolate-light);
+  color: #242222;
 }
 
 .pageHeroDesc {
@@ -65,7 +65,7 @@
 
 /* Contact Layout */
 .contactSection {
-  padding: var(--space-5xl) 0;
+  padding: var(--space-sm) 0 var(--space-4xl);
   background: var(--color-cream);
 }
 
@@ -78,14 +78,14 @@
 .contactForm {
   background: var(--color-cream);
   border-radius: var(--radius-xl);
-  padding: var(--space-3xl);
+  padding: var(--space-lg) var(--space-3xl) var(--space-3xl);
   border: 1px solid rgba(16, 16, 16, 0.04);
 }
 
 .contactForm h3 {
   font-family: var(--font-heading);
   font-size: 1.5rem;
-  color: var(--color-dark);
+  color:#242222;
   margin-bottom: var(--space-sm);
 }
 
@@ -113,7 +113,7 @@
 
 .formGroup label {
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-dark);
   letter-spacing: 0.02em;
 }
@@ -163,29 +163,32 @@
 }
 
 .chocolateButton {
-  background: var(--color-chocolate);
-  border: 2px solid var(--color-chocolate);
-  color: var(--color-white);
+  background: #000000;
+  border: 2px solid #000000;
+  border-radius: 0 !important;
+  color: #FFFFFF;
 }
 
 .chocolateButton:hover {
-  background: var(--color-chocolate-light);
-  border-color: var(--color-chocolate-light);
-  box-shadow: 0 8px 24px rgba(62, 39, 35, 0.2);
+  background: #222222;
+  border-color: #222222;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   transform: translateY(-2px);
 }
 
 /* Map Section */
 .mapSection {
-  padding: var(--space-5xl) 0;
+  padding: var(--space-4xl) 0;
   background: var(--color-cream);
 }
 
 .mapWrapper {
-  border-radius: var(--radius-xl);
+  width: min(95vw, 1600px);
+  margin: 0 auto;
+  border-radius: 0;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  height: 400px;
+  height: clamp(480px, 65vh, 660px);
   background: var(--color-cream-dark);
   position: relative;
 }
@@ -205,7 +208,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: var(--space-xl);
-  background: linear-gradient(180deg, transparent 52%, rgba(33, 21, 15, 0.34) 100%);
+  background: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.34) 100%);
   text-decoration: none;
 }
 
@@ -214,13 +217,13 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.85rem 1.25rem;
-  border-radius: var(--radius-full);
-  background: var(--color-chocolate);
-  color: var(--color-white);
+  border-radius: 0;
+  background: #000000;
+  color: #FFFFFF;
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(33, 21, 15, 0.28);
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   transition: transform var(--transition-base), background-color var(--transition-base);
 }
 
@@ -235,7 +238,7 @@
 }
 
 .mapLink:hover .mapCta {
-  background: var(--color-chocolate-light);
+  background: #222222;
   transform: translateY(-3px);
 }
 
@@ -277,13 +280,13 @@
 }
 
 .faqItem h4 span {
-  color: var(--color-chocolate);
+  color: #000000;
   font-size: 1.1rem;
 }
 
 .mapSection :global(.section-label),
 .faq :global(.section-label) {
-  color: var(--color-chocolate);
+  color: #000000;
 }
 
 .mapSection :global(.section-label)::before,
@@ -295,9 +298,9 @@
 
 .mapSection :global(.section-header h2),
 .faq :global(.section-header h2) {
-  color: #381e14;
+  color: #242222;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 

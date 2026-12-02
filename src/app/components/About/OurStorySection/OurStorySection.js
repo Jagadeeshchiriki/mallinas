@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import cacaoPodImage from '../../../images/about/cacao-grove.jpg';
+// import cacaoPodImage from '../../../images/about/cacao-grove.jpg';
+import cacaoPodImage from '../../../../../public/images/about/cocoacrop.png';
 import estateImage from '../../../images/about/chocolate-estate.png';
 import craftImage from '../../../images/about/chocolate-crafting.png';
 import giftingImage from '../../../images/about/chocolate-gifting.jpg';
@@ -10,38 +11,30 @@ import styles from './OurStorySection.module.css';
 
 const CHAPTERS = [
   {
-    number: '01',
-    label: 'The Grove',
-    title: ['It starts with', 'the tree.'],
+    id: 'grove',
+    title: ['Every story begins', ' with a tree.'],
     text: 'Before there is chocolate, there is living soil, filtered sunlight, and cacao patiently ripening on the trunk.',
-    note: 'grown with care',
     image: cacaoPodImage,
     alt: 'A ripe cacao pod growing directly from a tree',
   },
   {
-    number: '02',
-    label: 'The Estate',
+    id: 'estate',
     title: ['Rooted in', 'one place.'],
     text: 'Our work stays close to its origin in Tanuku, surrounded by the green canopy that shapes every harvest and every idea.',
-    note: 'one honest origin',
     image: estateImage,
     alt: 'The Mallinas estate surrounded by a dense tropical canopy',
   },
   {
-    number: '03',
-    label: 'The Craft',
+    id: 'craft',
     title: ['Made slowly,', 'by hand.'],
     text: 'We temper, finish, and decorate in small batches so every bar carries the texture and character of careful human hands.',
-    note: 'nothing rushed',
     image: craftImage,
     alt: 'A selection of handcrafted Mallinas chocolate bars',
   },
   {
-    number: '04',
-    label: 'The Joy',
+    id: 'joy',
     title: ['Then it becomes', 'a memory.'],
     text: 'Wrapped for a celebration or opened in a quiet moment, our chocolate is made to turn simple occasions into something lasting.',
-    note: 'made to be shared',
     image: giftingImage,
     alt: 'A Mallinas chocolate gift box arranged for a celebration',
   },
@@ -67,10 +60,6 @@ export default function OurStorySection() {
       const distance = section.offsetHeight - window.innerHeight;
       const progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / distance));
       track.scrollLeft = progress * maxScroll;
-      const contentLeft = Math.max(48, (window.innerWidth - 1400) / 2);
-      const headingTravel = Math.max(0, contentLeft - 88);
-      const headingShift = -Math.min(track.scrollLeft, headingTravel);
-      section.style.setProperty('--story-heading-shift', `${headingShift}px`);
     };
 
     const requestUpdate = () => {
@@ -97,7 +86,6 @@ export default function OurStorySection() {
       reduceMotion.removeEventListener('change', updateLayout);
       if (frameId) window.cancelAnimationFrame(frameId);
       section.style.height = '';
-      section.style.removeProperty('--story-heading-shift');
     };
   }, []);
 
@@ -110,7 +98,7 @@ export default function OurStorySection() {
 
         <div ref={trackRef} className={styles.track}>
           {CHAPTERS.map((chapter) => (
-            <article key={chapter.number} className={styles.chapter}>
+            <article key={chapter.id} className={styles.chapter}>
               <div className={styles.imageWrap}>
                 <Image
                   src={chapter.image}
@@ -121,14 +109,12 @@ export default function OurStorySection() {
                 />
               </div>
               <div className={styles.copy}>
-                <span className={styles.eyebrow}>{chapter.number} / {chapter.label}</span>
                 <h3>
                   {chapter.title[0]}
                   <br />
                   {chapter.title[1]}
                 </h3>
                 <p>{chapter.text}</p>
-                <span className={styles.note}>{chapter.note}</span>
               </div>
             </article>
           ))}

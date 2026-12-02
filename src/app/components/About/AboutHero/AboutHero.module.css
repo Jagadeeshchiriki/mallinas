@@ -1,7 +1,7 @@
 .hero {
   min-height: 100svh;
   overflow: hidden;
-  color: #3D2C1B;
+  color: #272424;
 }
 
 .inner {
@@ -14,10 +14,9 @@
 .copyPanel {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   overflow: hidden;
-  padding: calc(var(--header-height) + 4rem) clamp(2rem, 4vw, 4.5rem) clamp(3.5rem, 7vh, 6rem);
-  
+  padding: calc(var(--header-height) + 1.5rem) clamp(2rem, 4vw, 4.5rem) clamp(5.5rem, 12vh, 8.5rem);
 }
 
 .copyContent {
@@ -29,22 +28,23 @@
 
 .belief {
   max-width: 42rem;
-  margin-bottom: clamp(1.75rem, 4vh, 3rem);
-  color: #3D2C1B;
-  font-size: clamp(1.05rem, 1.5vw, 1.55rem);
-  font-weight: 600;
+  margin: 0;
+  color: #242222;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 400;
   line-height: 1.42;
   letter-spacing: -0.025em;
 }
 
 .title {
-  color: #3D2C1B;
-  font-family: var(--font-bebas-neue), var(--font-heading);
-  font-size: clamp(5rem, 7.25vw, 9rem);
+  margin: 0 0 clamp(1.75rem, 4vh, 3rem);
+  color: #242222;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 4.5vw, 5rem);
   font-weight: 400;
-  line-height: 0.88;
+  line-height: 1.18;
   letter-spacing: -0.025em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .visual {
@@ -77,9 +77,9 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  border: 0.75rem solid #FFE177;
+  border: 0.75rem solid #41291a;
   border-radius: 50%;
-  background: #FFE177;
+  background: #41291a;
   transform: translate(-50%, -50%);
   animation: emojiReveal 0.85s 0.45s both cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -88,7 +88,7 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #4B351D;
+  stroke: #ffffff;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -121,7 +121,7 @@
 
   .copyPanel {
     min-height: 72svh;
-    padding: calc(var(--header-height) + 4rem) 1.5rem 4.5rem;
+    padding: calc(var(--header-height) + 2.5rem) 1.5rem 5.5rem;
   }
 
   .belief {
@@ -129,7 +129,7 @@
   }
 
   .title {
-    font-size: clamp(4.5rem, 19vw, 8rem);
+    font-size: clamp(2.75rem, 11vw, 4.25rem);
   }
 
   .visual {
@@ -153,7 +153,7 @@
   }
 
   .title {
-    font-size: clamp(4.1rem, 20vw, 6.5rem);
+    font-size: clamp(2.5rem, 12vw, 3.75rem);
   }
 
   .emoji {

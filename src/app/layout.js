@@ -5,6 +5,8 @@ import Header from "./components/Header/Header";
 import CtaSection from "./components/Home/CtaSection/CtaSection";
 import Footer from "./components/Footer/Footer";
 import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
+import { CartProvider } from "./context/CartContext";
+import CartDrawer from "./components/CartDrawer/CartDrawer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,14 +33,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable}`}>
       <body>
-        <SmoothScroll>
-          <Header />
-          <main>{children}</main>
-          <div className="site-outro">
-            <CtaSection />
-            <Footer />
-          </div>
-        </SmoothScroll>
+        <CartProvider>
+          <SmoothScroll>
+            <Header />
+            <main>{children}</main>
+            <div className="site-outro">
+              <CtaSection />
+              <Footer />
+            </div>
+          </SmoothScroll>
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

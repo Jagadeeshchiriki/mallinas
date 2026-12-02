@@ -45,23 +45,24 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
 }
 
-.headerDarkHero .navLink:hover {
+.headerDarkHero .navLink:hover,
+.headerDarkHero .navLinkActive {
   color: #FFFFFF;
   background: rgba(255, 255, 255, 0.16);
 }
 
 .headerDarkHero .headerActionBtn {
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.08);
+  color: #000000;
+  border-color: #FFFFFF;
+  background: #FFFFFF;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .headerDarkHero .headerActionBtn:hover {
-  background: #FFFFFF;
+  background: transparent;
   border-color: #FFFFFF;
-  color: var(--color-chocolate);
+  color: #FFFFFF;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
@@ -104,7 +105,7 @@
 }
 
 .brandLogoImg {
-  height: 58px;
+  height: 68px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -206,10 +207,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.55rem 1.15rem;
-  font-size: 0.88rem;
+  padding: 0.5rem 1.15rem;
+  font-size: 1.2rem;
   font-weight: 500;
-  color: #2F2A28;
+  color: #000000;
   border-radius: var(--radius-full);
   transition: all 0.25s ease;
   letter-spacing: 0.01em;
@@ -218,16 +219,15 @@
 }
 
 .navLink:hover {
-  color: var(--color-chocolate);
+  color: #000000;
   background: rgba(62, 39, 35, 0.08);
   transform: translateY(-1px);
 }
 
 .navLinkActive {
-  color: #FFFFFF !important;
+  color: #000000;
   font-weight: 600;
-  background: linear-gradient(135deg, var(--color-chocolate-light) 0%, var(--color-chocolate) 100%) !important;
-  box-shadow: 0 3px 12px rgba(62, 39, 35, 0.28);
+  background: rgba(62, 39, 35, 0.08);
 }
 
 .navLinkBadge {
@@ -236,7 +236,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   background: var(--color-gold);
-  color: var(--color-chocolate);
+  color: #000000;
   padding: 2px 6px;
   border-radius: var(--radius-full);
   line-height: 1;
@@ -262,9 +262,10 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
+  border: 1.5px solid black;
   background: transparent;
-  border: 1px solid rgba(62, 39, 35, 0.22);
-  color: var(--color-chocolate);
+  color: #000000;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,12 +273,29 @@
   text-decoration: none;
 }
 
-.headerActionBtn:hover {
-  background: var(--color-chocolate);
-  border-color: var(--color-chocolate);
+.cartBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #000000;
   color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+.headerActionBtn:hover {
+  background: black;
+  border-color: #ffffff;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(62, 39, 35, 0.22);
+  box-shadow: none;
 }
 
 /* ========================================================
@@ -292,7 +310,7 @@
   width: 42px;
   height: 42px;
   background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(16, 16, 16, 0.08);
+  border: 1.5px solid rgba(16, 16, 16, 0.08);
   border-radius: 50%;
   cursor: pointer;
   z-index: 1001;
@@ -357,9 +375,9 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--color-chocolate);
+  border: 1px solid #000000;
   border-radius: 50%;
-  background: var(--color-chocolate);
+  background: #000000;
   color: #FFFFFF;
   box-shadow: 0 8px 24px rgba(62, 39, 35, 0.24);
   cursor: pointer;
@@ -377,7 +395,7 @@
 }
 
 .scrollTopBtn:hover {
-  background: var(--color-chocolate-light);
+  background: #1A1A1A;
   transform: translateY(-3px);
 }
 
@@ -545,16 +563,16 @@
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 600;
-  color: var(--color-dark);
+  color: #000000;
 }
 
 .mobileNavLinkActive .mobileNavLabel {
-  color: var(--color-red);
+  color: #000000;
 }
 
 .mobileNavSubtitle {
   font-size: 0.72rem;
-  color: var(--color-dark-soft);
+  color: #000000;
   opacity: 0.8;
 }
 
@@ -684,7 +702,7 @@
 
 @media (max-width: 640px) {
   .brandLogoImg {
-    height: 46px;
+    height: 54px;
   }
 
   .navActions {

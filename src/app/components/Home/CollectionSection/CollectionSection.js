@@ -6,50 +6,63 @@ import Image from 'next/image';
 import styles from './CollectionSection.module.css';
 
 // Statically imported images per project rule
-import darkCollectionImg from '../../../../../public/images/home/collection/Mallinas Dark Chocolate Still Life.png';
-import milkCollectionImg from '../../../../../public/images/home/collection/milkcollection.png';
-import pralinesCollectionImg from '../../../../../public/images/home/collection/prallins1.png';
-import giftingCollectionImg from '../../../../../public/images/home/collection/gifting1.png';
+import darkCollectionImg from '../../../../../public/images/home/collection/dark1.png';
+import milkCollectionImg from '../../../../../public/images/home/collection/milkcollection1.png';
+import pralinesCollectionImg from '../../../../../public/images/home/collection/prallins3.png';
+import giftingCollectionImg from '../../../../../public/images/home/collection/gifting3.png';
 import allCollectionImg from '../../../../../public/images/home/collection/allcollection.png';
-import premiumCollectionImg from '../../../../../public/images/home/collection/Mallinas Premium Chocolate Collection.png';
-
+import premiumCollectionImg from '../../../../../public/images/home/collection/premiumcollection1.png';
+import cocoaPowderCollectionImg from '../../../../../public/images/home/collection/cocoa_powder.png';
+import cocoaButterCollectionImg from '../../../../../public/images/home/collection/cocoabutter3.png';
 const COLLECTIONS = [
   {
     id: 'dark',
-    title: 'DARK CHOCOLATES',
+    title: 'Dark Chocolates',
     image: darkCollectionImg,
     href: '/shop?category=dark',
   },
   {
     id: 'milk',
-    title: 'MILK CHOCOLATES',
-    image: milkCollectionImg,
-    href: '/shop?category=milk',
-  },
+      title: 'Milk Chocolates',
+      image: milkCollectionImg,
+      href: '/shop?category=milk',
+    },
   {
     id: 'pralines',
-    title: 'PRALINES',
+    title: 'Pralines',
     image: pralinesCollectionImg,
     href: '/shop?category=pralines',
   },
   {
     id: 'hampers',
-    title: 'GIFT BOXES',
+    title: 'Gift Boxes',
     image: giftingCollectionImg,
     href: '/shop?category=hampers',
   },
   {
     id: 'no-sugar',
-    title: 'NEW ARRIVALS',
+    title: 'New Arrivals',
     image: allCollectionImg,
     href: '/shop?category=sugar-free',
   },
   {
     id: 'new',
-    title: 'PREMIUM COLLECTION',
+    title: 'Premium Collection',
     image: premiumCollectionImg,
     href: '/shop?category=new',
   },
+  {
+    id: 'cocoa-powder',
+    title: 'Cocoa Powder',
+    image: cocoaPowderCollectionImg,
+    href: '/shop?category=cocoa-powder',
+  },
+  {
+    id: 'cocoa-butter',
+    title: 'Cocoa Butter',
+    image: cocoaButterCollectionImg,
+    href: '/shop?category=cocoa-butter',
+  }
 ];
 
 export default function CollectionSection() {
@@ -99,17 +112,17 @@ export default function CollectionSection() {
         {/* Header */}
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Farm To Bar Collection</h2>
-          <p className={styles.sectionSubtitle}>
+          {/* <p className={styles.sectionSubtitle}>
             Every bar is a journey of origin and craft.
-          </p>
+          </p> */}
         </div>
 
         {/* 2-Row Grid View with Scroll Reveal */}
         <div className={styles.gridContainer}>
           {COLLECTIONS.map((item, index) => {
             const isVisible = !!visibleItems[item.id];
-            const colIndex = index % 3;
-            const rowIndex = Math.floor(index / 3);
+            const colIndex = index % 4;
+            const rowIndex = Math.floor(index / 4);
             const delayMs = colIndex * 120 + rowIndex * 160;
 
             return (
@@ -128,8 +141,8 @@ export default function CollectionSection() {
                     src={item.image}
                     alt={item.title}
                     fill
-                    loading={index < 3 ? 'eager' : 'lazy'}
-                    sizes="(max-width: 580px) 90vw, (max-width: 900px) 45vw, 360px"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    sizes="(max-width: 580px) 90vw, (max-width: 900px) 45vw, 25vw"
                     className={styles.cardImage}
                   />
                   <div className={styles.cardOverlay} />

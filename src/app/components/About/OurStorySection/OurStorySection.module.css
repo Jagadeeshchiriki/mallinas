@@ -1,8 +1,7 @@
 .storySection {
-  --story-heading-shift: 0px;
   position: relative;
   margin-top: clamp(4rem, 8vw, 8rem);
-  color: #321F14;
+  color: #272424;
 }
 
 .stickyInner {
@@ -22,20 +21,19 @@
   right: 0;
   left: 0;
   z-index: 3;
-  width: min(100% - 6rem, 1400px);
-  margin: 0 auto;
+  width: 100%;
+  padding: 0 clamp(3rem, 5.5vw, 5.5rem);
   display: flex;
-  transform: translateX(var(--story-heading-shift));
 }
 
 .header h2 {
-  color: #321F14;
-  font-family: var(--font-bebas-neue), var(--font-heading);
-  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  color: #272424;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.2vw, 4.5rem);
   font-weight: 400;
-  line-height: 0.8;
+  line-height: 1.5;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .track {
@@ -44,7 +42,7 @@
   grid-auto-columns: min(88vw, 80rem);
   gap: clamp(2rem, 4vw, 4.5rem);
   overflow: hidden;
-  padding: 0 max(3rem, calc((100vw - 1400px) / 2)) 1rem;
+  padding: 0 clamp(3rem, 5.5vw, 5.5rem) 1rem;
   scrollbar-width: none;
   margin-top: clamp(5rem, 9vh, 8rem);
 }
@@ -83,43 +81,32 @@
 .copy {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: clamp(2rem, 4vw, 4rem);
   background: #FFE69A;
 }
 
-.eyebrow {
-  color: #A85A0A;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .copy h3 {
-  margin: auto 0 1.25rem;
-  color: #321F14;
+  margin: 0 0 1.25rem;
+  color: #272424;
   font-family: var(--font-heading);
   font-size: clamp(1.85rem, 3vw, 3.1rem);
-  font-weight: 650;
-  line-height: 0.98;
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.04em;
+  text-transform: capitalize;
   text-wrap: balance;
 }
 
-.copy p {
-  color: #5E493D;
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
-  line-height: 1.7;
+.chapter:first-child .copy h3 {
+  font-size: clamp(1.65rem, 2.5vw, 2.65rem);
+  text-wrap: normal;
 }
 
-.note {
-  margin-top: auto;
-  padding-top: 2rem;
-  color: #321F14;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.copy p {
+  color: #000000;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  line-height: 1.7;
 }
 
 @media (max-width: 800px) {
@@ -128,7 +115,8 @@
   }
 
   .header {
-    width: calc(100% - 6rem);
+    width: 100%;
+    padding: 0 3rem;
     top: calc(var(--header-height) + 1.25rem);
   }
 
@@ -155,8 +143,8 @@
     font-size: clamp(1.85rem, 8vw, 2.7rem);
   }
 
-  .note {
-    padding-top: 1.25rem;
+  .chapter:first-child .copy h3 {
+    font-size: clamp(1.55rem, 6.8vw, 2.35rem);
   }
 
 }

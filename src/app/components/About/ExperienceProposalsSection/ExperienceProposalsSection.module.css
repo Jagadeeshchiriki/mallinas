@@ -2,8 +2,8 @@
   --section-accent: var(--color-chocolate);
   position: relative;
   padding-top: clamp(6rem, 10vw, 10rem);
-  color: var(--color-chocolate);
-  background: var(--color-gold);
+  color: #272424;
+  /* background: var(--color-gold); */
   overflow: clip;
 }
 
@@ -14,21 +14,21 @@
 }
 
 .title {
-  max-width: 72%;
+  max-width: none;
   margin: 0 auto;
-  color: var(--color-chocolate);
-  font-family: var(--font-bebas-neue), var(--font-heading), sans-serif;
-  font-size: clamp(4.25rem, 9vw, 9rem);
+  color: #272424;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(2.8rem, 5.2vw, 4.5rem);
   font-weight: 400;
-  line-height: 0.82;
+  line-height: 1.05;
   letter-spacing: -0.025em;
   text-align: center;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .cards {
   min-height: calc(100vh + (var(--experience-card-count) - 1) * 100vh);
-  margin-top: clamp(5rem, 10vw, 9rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
   padding: 0 clamp(1.5rem, 3vw, 3rem);
 }
 
@@ -44,7 +44,7 @@
 
 .cardStack {
   position: relative;
-  width: min(1120px, 84vw);
+  width: min(1400px, 92vw);
   aspect-ratio: 16 / 9;
 }
 
@@ -65,7 +65,7 @@
   padding: clamp(1.25rem, 2.2vw, 1.9rem);
   border: 1px solid rgba(62, 39, 35, 0.1);
   border-radius: clamp(1.25rem, 2vw, 2rem);
-  color: var(--color-chocolate);
+  color: #272424;
   background: var(--color-cream);
   box-shadow: 0 28px 70px rgba(62, 39, 35, 0.2);
   opacity: var(--card-opacity);
@@ -77,6 +77,18 @@
   transform-origin: center;
   transform-style: preserve-3d;
   will-change: transform, opacity;
+}
+
+.card:nth-child(1) {
+  background: #FEF6D8;
+}
+
+.card:nth-child(2) {
+  background: #b2c2ab;
+}
+
+.card:nth-child(3) {
+  background: #F2E6DA;
 }
 
 .card::after {
@@ -91,7 +103,7 @@
 
 .media {
   position: relative;
-  flex: 0 0 36%;
+  flex: 0 0 46%;
   overflow: hidden;
   border-radius: clamp(0.9rem, 1.4vw, 1.4rem);
   background: var(--color-cream-dark);
@@ -110,16 +122,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: clamp(2rem, 4vw, 4rem);
   min-width: 0;
-}
-
-.number {
-  margin: 0;
-  color: var(--color-caramel);
-  font-family: var(--font-bebas-neue), var(--font-heading), sans-serif;
-  font-size: clamp(4rem, 7vw, 7rem);
-  line-height: 0.9;
+  padding-top: clamp(1.5rem, 3vw, 3rem);
 }
 
 .titleRow,
@@ -133,9 +139,10 @@
 }
 
 .titleRow h3 {
-  max-width: 460px;
+  width: 100%;
+  max-width: none;
   margin: 0;
-  color: var(--color-chocolate);
+  color: #272424;
   font-family: var(--font-heading);
   font-size: clamp(1.6rem, 2.4vw, 2.35rem);
   font-weight: 600;
@@ -143,23 +150,24 @@
 }
 
 .detailsRow {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
+  width: 100%;
 }
 
 .label {
   margin: 0 0 0.45rem;
-  color: var(--color-caramel);
-  font-size: 0.76rem;
+  color: black;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
   font-weight: 800;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .text {
   margin: 0;
-  color: var(--color-chocolate-light);
-  font-size: clamp(0.82rem, 1vw, 0.98rem);
-  line-height: 1.5;
+  color: #000000;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
 }
 
 @media (max-width: 1024px) {
@@ -183,22 +191,17 @@
   }
 
   .cardBody {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2rem;
-    column-gap: clamp(1.25rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .titleRow {
-    display: contents;
+    display: grid;
   }
 
   .detailsRow {
-    grid-column: 1 / -1;
-  }
-
-  .number {
-    font-size: clamp(3rem, 7vw, 5rem);
+    grid-template-columns: 1fr;
   }
 }
 
@@ -213,7 +216,7 @@
 
   .title {
     max-width: 100%;
-    font-size: clamp(3.5rem, 18vw, 5rem);
+    font-size: clamp(2.5rem, 10vw, 4rem);
   }
 
   .cards {
@@ -261,29 +264,20 @@
   }
 
   .cardBody {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 1.75rem;
-    column-gap: 1.5rem;
-  }
-
-  .number {
-    grid-column: 1;
-    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .titleRow {
-    display: contents;
+    display: grid;
   }
 
   .titleRow h3 {
-    grid-column: 1 / -1;
-    grid-row: 2;
     font-size: 1.65rem;
   }
 
   .detailsRow {
-    grid-column: 1 / -1;
     grid-template-columns: 1fr;
   }
 }

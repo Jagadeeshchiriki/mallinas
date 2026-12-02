@@ -1,11 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import { useCart } from '../../../context/CartContext';
 import styles from './TryMoreTaste.module.css';
 
 // Statically imported images
-import tasteDarkchocolate from '../../../../../public/images/products/dark-100.png';
+import tasteDarkchocolate from '../../../../../public/images/products/dark2-100.png';
 import tasteRaspberry from '../../../../../public/images/products/milk-50.jpg';
 import tasteBlueberry from '../../../../../public/images/products/dark-80.png';
 import tastemilkchocolate from '../../../../../public/images/products/milkchocolate.png';
@@ -13,77 +15,103 @@ import tasteHazelnutDark from '../../../../../public/images/products/dark-90.png
 import tasteAlmondDark from '../../../../../public/images/products/Dark chocolate_Almonds.jpeg';
 import tasteCashewDark from '../../../../../public/images/products/dark-70-cashew.jpg';
 import tasteHazelnutMilk from '../../../../../public/images/products/milk-50-hazelnut.jpg';
-import tasteDarkPraline from '../../../../../public/images/products/taste-dark-praline.png';
+import tasteDarkPraline from '../../../../../public/images/products/prallins1.png';
 import tasteMilkPraline from '../../../../../public/images/products/taste-milk-praline.png';
-
+import darkchocolate80 from '../../../../../public/images/products/dark3-80.png';
+import dakrchocolate90 from '../../../../../public/images/products/dark1-90.png';
+import mangochocolate from '../../../../../public/images/products/mangochocolate.png';
+import monkfruit from '../../../../../public/images/products/monkfruit2.png';
+import milkcofeechocolate from '../../../../../public/images/products/milkcofee.png';
+import antioxidant from '../../../../../public/images/products/anti-oxdiant2.png';
 const PRODUCTS = [
   {
-    id: 1,
+    id: 'dark-100',
     name: '100% Dark chocolate',
-    subtitle: 'A luxurious chocolate inspired by Dubai',
+    subtitle: 'Pure single-origin cacao with an intense, unsweetened finish',
     price: 'Rs. 200.00',
     image: tasteDarkchocolate,
   },
   {
-    id: 2,
+    id: 'milk-50',
     name: '50% Milk Chocolate',
-    subtitle: 'A flavorful blend of raspberry and chocolate',
+    subtitle: 'A balanced blend of rich cacao and smooth, creamy milk',
     price: 'Rs. 200.00',
     image: tasteRaspberry,
   },
   {
-    id: 3,
+    id: 'dark-80',
     name: '80% Dark Chocolate',
-    subtitle: 'A delightful mix of blueberry and chocolate',
+    subtitle: 'Deep dark cacao with bold flavor and a gently smooth finish',
     price: 'Rs. 200.00',
-    image: tasteBlueberry,
+    image: darkchocolate80,
   },
   {
-    id: 4,
+    id: 'milk-classic',
     name: 'Milk chocolate',
-    subtitle: 'A smooth blend of matcha and chocolate',
+    subtitle: 'Classic creamy milk chocolate with a soft, velvety melt',
     price: 'Rs. 200.00',
     image: tastemilkchocolate,
   },
   {
-    id: 5,
+    id: 'dark-hazelnut',
     name: 'Hazelnut Dark Chocolate',
-    subtitle: 'Rich 70% dark cocoa infused with roasted hazelnuts',
+    subtitle: 'Rich dark chocolate paired with crunchy roasted hazelnuts',
     price: 'Rs. 200.00',
-    image: tasteHazelnutDark,
+    image: dakrchocolate90,
   },
   {
-    id: 6,
+    id: 'monkfruit',
+    name: 'Monk Fruit Chocolate',
+    subtitle: 'Rich chocolate sweetened with monk fruit, with no added sugar',
+    price: 'Rs. 200.00',
+    image: monkfruit,
+  },
+  {
+    id: 'dark-almond',
     name: 'Almond Dark Chocolate',
-    subtitle: 'Whole roasted almonds in single-origin dark cocoa',
+    subtitle: 'Single-origin dark chocolate filled with whole roasted almonds',
     price: 'Rs. 200.00',
     image: tasteAlmondDark,
   },
   {
-    id: 7,
+    id: 'mango',
+    name: 'Mango Chocolate',
+    subtitle: 'Tropical mango sweetness blended with smooth, creamy chocolate',
+    price: 'Rs. 200.00',
+    image: mangochocolate,
+  },
+  {
+    id: 'antioxidant',
+    name: 'Antioxidant Reserve',
+    subtitle: 'Intense cacao with rich flavour and a refined dark chocolate finish',
+    price: 'Rs. 200.00',
+    image: antioxidant,
+  },
+  {
+    id: 'dark-cashew',
     name: 'Cashew Nut Dark',
-    subtitle: 'Creamy Godavari cashews in velvety dark chocolate',
+    subtitle: 'Velvety dark chocolate blended with creamy roasted cashews',
     price: 'Rs. 200.00',
     image: tasteCashewDark,
   },
   {
-    id: 8,
+    id: 'milk-hazelnut',
     name: 'Hazelnut Milk Chocolate',
-    subtitle: 'Sweet cream milk chocolate with crunchy hazelnuts',
+    subtitle: 'Smooth milk chocolate with crunchy roasted hazelnuts',
     price: 'Rs. 200.00',
     image: tasteHazelnutMilk,
   },
   {
-    id: 9,
+    id: 'dark-praline',
     name: 'Artisan Dark Praline',
-    subtitle: 'Hand-crafted cocoa praline with a lush ganache center',
+    subtitle: 'Handcrafted dark chocolate praline with a rich ganache center',
     price: 'Rs. 40.00',
     image: tasteDarkPraline,
   },
   {
-    id: 10,
+    id: 'milk-praline',
     name: 'Silky Milk Praline',
-    subtitle: 'Golden honey milk chocolate shell with soft filling',
+    subtitle: 'Silky milk chocolate praline with a soft, creamy filling',
     price: 'Rs. 40.00',
     image: tasteMilkPraline,
   },
@@ -91,138 +119,104 @@ const PRODUCTS = [
 
 export default function TryMoreTaste() {
   const trackRef = useRef(null);
-  const [activeDot, setActiveDot] = useState(0);
+  const dragRef = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 });
+  const { addItem } = useCart();
   const [favorites, setFavorites] = useState({});
   const [addedItems, setAddedItems] = useState({});
+  const [expandedSubtitles, setExpandedSubtitles] = useState({});
 
-  const isDownRef = useRef(false);
-  const startXRef = useRef(0);
-  const scrollLeftRef = useRef(0);
-  const isDraggingRef = useRef(false);
-
-  const handleScroll = useCallback(() => {
+  const handlePointerDown = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
     const track = trackRef.current;
     if (!track) return;
-    const card = track.querySelector(`.${styles.card}`);
-    if (!card) return;
-    const gap = Number.parseFloat(window.getComputedStyle(track).gap) || 24;
-    const cardWidth = card.offsetWidth + gap;
-    const index = Math.min(
-      PRODUCTS.length - 1,
-      Math.max(0, Math.round(track.scrollLeft / cardWidth))
-    );
-    setActiveDot(index);
-  }, []);
 
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
-    track.addEventListener('scroll', handleScroll, { passive: true });
-
-    const handleGlobalMouseUp = () => {
-      if (isDownRef.current) {
-        isDownRef.current = false;
-        if (trackRef.current) {
-          trackRef.current.style.scrollBehavior = 'smooth';
-          trackRef.current.style.scrollSnapType = 'x mandatory';
-        }
-        window.setTimeout(() => {
-          isDraggingRef.current = false;
-        }, 60);
-      }
+    dragRef.current = {
+      active: true,
+      moved: false,
+      startX: event.clientX,
+      scrollLeft: track.scrollLeft,
     };
-
-    window.addEventListener('mouseup', handleGlobalMouseUp);
-    return () => {
-      track.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mouseup', handleGlobalMouseUp);
-    };
-  }, [handleScroll]);
-
-  const scrollToDot = (index) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const card = track.querySelector(`.${styles.card}`);
-    const gap = Number.parseFloat(window.getComputedStyle(track).gap) || 24;
-    const cardWidth = card ? card.offsetWidth + gap : 364;
-    track.scrollTo({
-      left: index * cardWidth,
-      behavior: 'smooth',
-    });
-  };
-
-  const handleMouseDown = (event) => {
-    if (event.button !== 0) return;
-    const track = trackRef.current;
-    if (!track) return;
-    isDownRef.current = true;
-    isDraggingRef.current = false;
-    startXRef.current = event.pageX - track.offsetLeft;
-    scrollLeftRef.current = track.scrollLeft;
+    track.setPointerCapture(event.pointerId);
     track.style.scrollBehavior = 'auto';
     track.style.scrollSnapType = 'none';
   };
 
-  const handleMouseMove = (event) => {
-    if (!isDownRef.current) return;
+  const handlePointerMove = (event) => {
     const track = trackRef.current;
-    if (!track) return;
-    event.preventDefault();
-    const x = event.pageX - track.offsetLeft;
-    const distance = x - startXRef.current;
-    if (Math.abs(distance) > 5) isDraggingRef.current = true;
-    track.scrollLeft = scrollLeftRef.current - distance;
+    const drag = dragRef.current;
+    if (!track || !drag.active) return;
+
+    const distance = event.clientX - drag.startX;
+    if (Math.abs(distance) > 5) drag.moved = true;
+    track.scrollLeft = drag.scrollLeft - distance;
   };
 
-  const handleMouseUp = () => {
-    if (!isDownRef.current) return;
-    isDownRef.current = false;
+  const stopDragging = (event) => {
     const track = trackRef.current;
-    if (track) {
-      track.style.scrollBehavior = 'smooth';
-      track.style.scrollSnapType = 'x mandatory';
+    if (!track || !dragRef.current.active) return;
+
+    dragRef.current.active = false;
+    if (track.hasPointerCapture(event.pointerId)) {
+      track.releasePointerCapture(event.pointerId);
     }
+    track.style.scrollBehavior = 'smooth';
+    track.style.scrollSnapType = 'x mandatory';
     window.setTimeout(() => {
-      isDraggingRef.current = false;
+      dragRef.current.moved = false;
     }, 60);
   };
 
   const toggleFavorite = (id, e) => {
     e.stopPropagation();
-    if (isDraggingRef.current) return;
+    if (dragRef.current.moved) return;
     setFavorites((prev) => ({
       ...prev,
       [id]: !prev[id],
     }));
   };
 
-  const handleAddToCart = (id, e) => {
+  const handleAddToCart = (item, e) => {
     e.stopPropagation();
-    if (isDraggingRef.current) return;
-    setAddedItems((prev) => ({ ...prev, [id]: true }));
+    if (dragRef.current.moved) return;
+    const numericPrice = Number.parseFloat(item.price.replace(/[^0-9.]/g, '')) || 200;
+    addItem({
+      id: item.id,
+      name: item.name,
+      priceVal: numericPrice,
+      image: item.image,
+    });
+    setAddedItems((prev) => ({ ...prev, [item.id]: true }));
     setTimeout(() => {
-      setAddedItems((prev) => ({ ...prev, [id]: false }));
+      setAddedItems((prev) => ({ ...prev, [item.id]: false }));
     }, 1800);
   };
 
+  const toggleSubtitle = (id, event) => {
+    event.stopPropagation();
+    if (dragRef.current.moved) return;
+    setExpandedSubtitles((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
-    <section className={styles.section} aria-label="Try More Taste Chocolates">
+    <section className={styles.section} aria-label="Explore Our Chocolates">
       <div className={styles.container}>
         {/* Section Heading */}
-        <h2 className={styles.heading}>Try More Taste</h2>
+        <h2 className={styles.heading}>Explore Our Chocolates</h2>
 
         <div className={styles.carouselWrapper}>
           <div
             ref={trackRef}
             className={styles.track}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={stopDragging}
+            onPointerCancel={stopDragging}
           >
             {PRODUCTS.map((item) => {
               const isFav = !!favorites[item.id];
               const isAdded = !!addedItems[item.id];
+              const isSubtitleExpanded = !!expandedSubtitles[item.id];
+              const subtitlePreview = `${item.subtitle.split(/\s+/).slice(0, 3).join(' ')}…`;
 
               return (
                 <article
@@ -235,7 +229,7 @@ export default function TryMoreTaste() {
                       src={item.image}
                       alt={item.name}
                       fill
-                      sizes="(max-width: 620px) 88vw, (max-width: 960px) 48vw, 390px"
+                      sizes="(max-width: 620px) 82vw, (max-width: 960px) 42vw, 354px"
                       className={styles.productImg}
                       draggable={false}
                     />
@@ -268,7 +262,15 @@ export default function TryMoreTaste() {
                     </div>
 
                     {/* Subtitle */}
-                    <p className={styles.productSubtitle}>{item.subtitle}</p>
+                    <button
+                      type="button"
+                      className={styles.productSubtitle}
+                      onClick={(event) => toggleSubtitle(item.id, event)}
+                      aria-expanded={isSubtitleExpanded}
+                      aria-label={`${isSubtitleExpanded ? 'Collapse' : 'Expand'} description for ${item.name}`}
+                    >
+                      {isSubtitleExpanded ? item.subtitle : subtitlePreview}
+                    </button>
 
                     {/* Bottom Row: Price & Add to Cart */}
                     <div className={styles.bottomRow}>
@@ -276,7 +278,7 @@ export default function TryMoreTaste() {
                       <button
                         type="button"
                         className={`${styles.cartBtn} ${isAdded ? styles.cartBtnAdded : ''}`}
-                        onClick={(e) => handleAddToCart(item.id, e)}
+                        onClick={(e) => handleAddToCart(item, e)}
                         aria-label={`Add ${item.name} to cart`}
                       >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -294,17 +296,12 @@ export default function TryMoreTaste() {
           </div>
         </div>
 
-        <div className={styles.dotsWrapper} aria-label="Carousel pagination">
-          {PRODUCTS.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`${styles.dot} ${activeDot === index ? styles.dotActive : ''}`}
-              onClick={() => scrollToDot(index)}
-              aria-label={`Go to product ${index + 1}`}
-            />
-          ))}
+        <div className={styles.viewAllWrap}>
+          <Link href="/shop" className={styles.viewAllBtn}>
+            View All
+          </Link>
         </div>
+
       </div>
     </section>
   );

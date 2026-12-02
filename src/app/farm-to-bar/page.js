@@ -1,9 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import groveImage from '../images/about/cacao-grove.jpg';
-import podImage from '../images/about/chocolate-estate.png';
-import rawCacaoImage from '../images/about/CANOPY.jpg';
-import craftingImage from '../images/about/chocolate-crafting.png';
+import growingImage from '../../../public/images/farmtobar/Growing.jpg';
+import harvestingImage from '../../../public/images/farmtobar/Harvesting.jpg';
+import fermentationImage from '../../../public/images/farmtobar/Fermentation.jpg';
+import roastingImage from '../../../public/images/farmtobar/Roasting.jpg';
+import grindingImage from '../../../public/images/farmtobar/Grinding.png';
+import mouldingImage from '../../../public/images/farmtobar/Moulding.jpg';
+
 import styles from './farm-to-bar.module.css';
 
 export const metadata = {
@@ -14,40 +17,58 @@ export const metadata = {
 
 const processSteps = [
   {
-    title: 'Grown beneath the Godavari canopy',
+    title: 'Grown Beneath the Godavari Canopy',
     body: [
-      'Our chocolate begins among cacao trees growing in the warm, fertile landscape of the Godavari region. Coconut palms and companion plants create a living canopy around the grove, helping the fruit mature in a rich farm ecosystem.',
-      'By keeping the journey close to the source, we can pay attention to every harvest and preserve the distinct character of the cacao from its earliest stage.',
+      'Natural farming is at the heart of Mallinas. From our own farm in Tanuku, West Godavari, Andhra Pradesh, 20-year-old cacao trees grow beneath coconut palms where fallen leaves decompose to nourish the soil.',
+      'Flood-irrigated groves thrive naturally as hens forage, earthworms aerate the earth into vermicompost, and composted cow manure enriches every harvest.',
     ],
-    image: groveImage,
-    alt: 'Cacao trees growing beneath coconut palms at the Mallina’s estate',
+    image: growingImage,
+    alt: 'Cacao trees growing beneath coconut palms at the Mallinas estate',
   },
   {
-    title: 'Picked when colour signals ripeness',
+    title: 'Harvested at the Right Moment',
     body: [
-      'Cacao pods do not all ripen at once. Each pod is observed and harvested only when its colour and maturity are right, protecting the delicate beans and sweet pulp held inside.',
-      'The pods are opened close to the farm, and the fresh beans are gathered in small batches. Careful selection here gives every later stage a cleaner, more expressive foundation.',
+      'Our main harvest runs from January to March, with pods ripening five to six months after pollination. We gently tap each pod and listen for a hollow sound before cutting it with a pruning knife.',
+      'Each ripe pod is cracked open with a wooden stick to scoop out fresh cacao beans coated in sweet white mucilage.',
     ],
-    image: podImage,
-    alt: 'Ripe yellow and red cacao pods growing on a cacao tree',
+    image: harvestingImage,
+    alt: 'Ripe cacao pods being harvested on the Mallinas farm',
   },
   {
-    title: 'Fermented slowly, dried with patience',
+    title: 'Fermented Slowly, Dried with Patience',
     body: [
-      'Fresh cacao begins developing its chocolate character through fermentation. Time and temperature are watched closely as the beans transform, softening raw bitterness and building deeper fruit, nut and cacao notes.',
-      'The beans are then dried gradually to hold that flavour in balance. This quiet post-harvest work is where much of a fine chocolate’s aroma and complexity is created.',
+      'Beans ferment for seven days in wooden boxes covered with banana leaves. Daily turning lets air in as yeasts and bacteria reach 45–50°C, developing deep chocolate notes.',
+      'Once cut-tested for colour, beans are spread in thin layers inside an enclosed solar dryer and turned evenly, protected from rain, dust, and pests.',
     ],
-    image: rawCacaoImage,
-    alt: 'An opened cacao pod with cacao beans ready for processing',
+    image: fermentationImage,
+    alt: 'Fresh cacao beans fermenting and drying in small batches',
   },
   {
-    title: 'Roasted, refined and finished by hand',
+    title: 'Roasted for Flavour, Winnowed with Care',
     body: [
-      'Dried beans are roasted to reveal their individual character, then cracked and refined into smooth chocolate. We balance the recipe with restraint so the cacao remains the clearest flavour in every bar.',
-      'Tempering creates the final shine and snap before each batch is moulded, cooled and wrapped. The result is a direct expression of the farm—finished with the precision of a chocolatier.',
+      'Sun-dried beans are roasted in small batches, tuning time and temperature to bring out the fruity notes of Godavari cacao before quick cooling crisps the shells.',
+      'In our winnowing machine, air lifts away lighter shells while heavier nibs pass through four to five times until clean.',
     ],
-    image: craftingImage,
-    alt: 'Smooth chocolate being poured into a bar mould by hand',
+    image: roastingImage,
+    alt: 'Small-batch roasted cacao beans and nibs being winnowed',
+  },
+  {
+    title: 'Refined for a Smooth Melt',
+    body: [
+      'Cocoa nibs are slowly ground between granite rollers in a stone melanger, releasing cocoa butter into cocoa mass until particles reach 18–20 microns over 72 hours.',
+      'Gentle warmth and constant mixing during conching coat every particle, smoothing texture and letting sharp fermentation notes dissipate.',
+    ],
+    image: grindingImage,
+    alt: 'Cocoa nibs being refined in a granite stone melanger',
+  },
+  {
+    title: 'Tempered, Moulded and Finished by Hand',
+    body: [
+      'Using tabling, seeding, and cocoa butter silk, we temper chocolate for stable Form V crystals—giving each bar a glossy finish, clean snap, and smooth melt.',
+      'Tempered chocolate is poured into polycarbonate moulds, vibrated to release air, and hand-sealed in airtight pouches to preserve aroma.',
+    ],
+    image: mouldingImage,
+    alt: 'Tempered chocolate moulded and finished by hand',
   },
 ];
 
@@ -114,7 +135,7 @@ export default function FarmToBarPage() {
 
       <section className={styles.closing}>
         <div className={styles.closingInner}>
-          <span className={styles.closingLabel}>Taste the whole journey</span>
+        
           <h2>The farm is present in every square.</h2>
           <p>
             Explore chocolate shaped by origin, thoughtful farming and careful craft in

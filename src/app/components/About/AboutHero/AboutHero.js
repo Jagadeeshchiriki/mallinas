@@ -8,15 +8,15 @@ export default function AboutHero() {
       <div className={`${styles.inner} inner`}>
         <div className={styles.copyPanel}>
           <div className={styles.copyContent}>
+            <h1 id="about-hero-title" className={styles.title}>
+              Pure Cacao<br />
+              In Every Bite.
+            </h1>
+
             <p className={styles.belief}>
               We believe the best chocolate does not need a long list of ingredients. That is
               why every bar starts with one simple idea: keep it real.
             </p>
-
-            <h1 id="about-hero-title" className={styles.title}>
-              Pure cacao<br />
-              in every bite.
-            </h1>
           </div>
         </div>
 

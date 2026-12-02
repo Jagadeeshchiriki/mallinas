@@ -65,8 +65,9 @@
   justify-content: center;
   margin: 0;
   font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
-  line-height: 1.05;
+  line-height: 1.4;
   letter-spacing: -0.02em;
+  text-transform: capitalize;
   user-select: none;
 }
 
@@ -75,7 +76,7 @@
   font-weight: 450;
   letter-spacing: -0.02em;
   color: #FFFFFF;
-  text-transform: Uppercase;
+  text-transform: capitalize;
   /* text-shadow: 0 4px 30px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.85); */
   display: inline-block;
   transition: transform 0.4s ease;
@@ -84,7 +85,7 @@
 .headlineLine2 {
   font-size: clamp(3rem, 7.2vw, 6.6rem);
   font-weight: 450;
-  text-transform: uppercase;
+  text-transform: capitalize;
   letter-spacing: -0.02em;
   /* font-style: italic; */
   color: #FFFFFF;

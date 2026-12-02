@@ -3,41 +3,48 @@
 import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from './FarmEscapeSection.module.css';
-import stayImage from '../../../../../public/images/home/stayhome.png';
-import diningImage from '../../../images/Rectangle_3.png';
-import hearthImage from '../../../images/home/Darkchocolate_70.jpeg';
-import trailsImage from '../../../images/about/CANOPY.jpg';
-import experienceImage from '../../../images/santuary.jpg';
+import stayImage from '../../../../../public/images/home/farmtoescape/stayhome2.png';
+import diningImage from '../../../../../public/images/home/farmtoescape/farmdining.png';
+import trailsImage from '../../../../../public/images/home/farmtoescape/canopy.png';
+import experienceImage from '../../../../../public/images/home/farmtoescape/chocolate.png';
+import poolImage from '../../../../../public/images/home/farmtoescape/poolside.png';
 
 const ESCAPES = [
   {
     id: 'stay',
-    title: 'THE STAY',
+    title: 'The Stay',
     subtitle: 'A minimalist, sun-drenched sanctuary nestled in the heart of our cocoa estate.',
     tagline: 'Private Villa',
     image: stayImage,
   },
   {
     id: 'dining',
-    title: 'FARM DINING',
+    title: 'Farm Dining',
     subtitle: 'Estate-baked sourdough, tropical fruit preserves, and fresh cocoa infusions.',
     tagline: 'Farm to Table',
     image: diningImage,
   },
   {
     id: 'trails',
-    title: 'CANOPY TRAILS',
+    title: 'Canopy Trails',
     subtitle: 'Guided botanical walks through flowering cocoa trees and bird sanctuaries.',
     tagline: 'Nature Trails',
     image: trailsImage,
   },
   {
     id: 'experience',
-    title: 'THE EXPERIENCE',
+    title: 'The Experience',
     subtitle: 'Turn everyday moments into something special',
     tagline: 'Moments to Savour',
     image: experienceImage,
   },
+  {
+  id: 'pool',
+  title: 'The Poolside',
+  subtitle: 'Unwind in tranquil waters, surrounded by lush greenery and the serenity of nature.',
+  tagline: 'Relax & Refresh',
+  image: poolImage,
+},
 ];
 
 export default function FarmEscapeSection() {
@@ -80,7 +87,7 @@ export default function FarmEscapeSection() {
               A Farm Escape
             </h2>
             <p className={styles.desc}>
-              Five curated experiences from our Godavari cocoa estate — where nature,
+              <span className={styles.descHighlight}>5 </span> curated experiences from our Godavari cocoa estate — where nature,
               slow craft, and genuine warmth come together in one living sanctuary.
             </p>
           </div>

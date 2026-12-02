@@ -57,17 +57,26 @@
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--color-chocolate, #3E2723);
+  color: #242222;
   margin: 0;
   text-transform: capitalize;
 }
 
 .desc {
   font-family: var(--font-body);
-  font-size: clamp(0.88rem, 1.1vw, 1rem);
-  color: rgba(26, 10, 6, 0.6);
+  font-size: clamp(1.2rem, 1.1vw, 1rem);
+  color: rgba(0, 0, 0, 0.92);
   line-height: 1.72;
   margin: 0;
+}
+
+.descHighlight {
+  font-size: 1.85em;
+  font-weight: 700;
+  color:  #111111;
+  padding-right: 5px;
+  line-height: 1;
+  font-style: italic;
 }
 
 /* ============================================================
@@ -180,17 +189,17 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #FFD265;
 }
 
 .cardTitle {
   font-family: var(--font-heading);
   font-size: clamp(1.9rem, 3vw, 3rem);
-  font-weight: 500;
+  font-weight: 400;
   color: #FFFFFF;
   letter-spacing: 0.03em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   margin: 0;
   line-height: 1.05;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
@@ -218,9 +227,9 @@
 .stripTitle {
   font-family: var(--font-heading);
   font-size: 0.72rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: rgba(255, 255, 255, 0.72);
   writing-mode: vertical-rl;
   transform: rotate(180deg);

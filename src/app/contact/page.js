@@ -14,13 +14,6 @@ export default function ContactPage() {
       {/* ===== PAGE HERO ===== */}
       <section className={styles.pageHero}>
         <div className="container">
-          <div className={styles.pageHeroLabel}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            Say Hello
-          </div>
           <h1 className={styles.pageHeroTitle}>
             Get in <span>Touch</span>
           </h1>
@@ -38,7 +31,7 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div className={styles.contactForm}>
               <h3>Send Us a Message</h3>
-              <p>Fill out the form and we&apos;ll get back to you within 24 hours.</p>
+              <p>Fill out the form and we&apos;ll get back to you.</p>
               <form>
                 <div className={styles.formGrid}>
                   <div className={styles.formGroup}>
@@ -77,7 +70,6 @@ export default function ContactPage() {
                   <button type="submit" className={`btn btn-lg ${styles.chocolateButton}`}>
                     Send Message →
                   </button>
-                  <span className={styles.formNote}>We typically respond within 24 hours.</span>
                 </div>
               </form>
             </div>
@@ -89,10 +81,10 @@ export default function ContactPage() {
       <section className={styles.mapSection}>
         <div className="container">
           <div className="section-header">
-            <div className="section-label">Our Location</div>
             <h2>Find Us Here</h2>
           </div>
-          <div className={styles.mapWrapper}>
+        </div>
+        <div className={styles.mapWrapper}>
             <iframe
               src={GOOGLE_MAPS_EMBED_URL}
               title="Mallinas Chocolates location map"
@@ -117,36 +109,6 @@ export default function ContactPage() {
               </span>
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* ===== FAQ ===== */}
-      <section className={styles.faq}>
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">FAQ</div>
-            <h2>Frequently Asked Questions</h2>
-            <p>Quick answers to common questions about orders, farm-to-bar experiences, and more.</p>
-          </div>
-          <div className={styles.faqGrid}>
-            <div className={styles.faqItem}>
-              <h4><span>Q.</span> Do you deliver across India?</h4>
-              <p>Yes! We ship nationwide with temperature-controlled packaging to ensure your chocolates arrive in perfect condition.</p>
-            </div>
-            <div className={styles.faqItem}>
-              <h4><span>Q.</span> Can I customize a gift box?</h4>
-              <p>Absolutely! We love creating custom assortments. Just let us know your preferences, budget, and occasion.</p>
-            </div>
-            <div className={styles.faqItem}>
-              <h4><span>Q.</span> How far in advance should I book a farm-to-bar experience?</h4>
-              <p>We recommend booking at least 5-7 days in advance to secure your preferred date and time.</p>
-            </div>
-            <div className={styles.faqItem}>
-              <h4><span>Q.</span> Do you cater for corporate events?</h4>
-              <p>Yes! We offer corporate gifting, team-building farm-to-bar experiences, and bulk orders with custom branding options.</p>
-            </div>
-          </div>
-        </div>
       </section>
     </>
   );

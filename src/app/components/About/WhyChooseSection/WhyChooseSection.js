@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import cacaoImage from '../../../images/home/holiet-cocoa-1529746_1920.jpg';
-import chocolateImage from '../../../images/home/Dark Praline.png';
+import cacaoImage from '../../../../../public/images/about/cocoa1.png';
+import chocolateImage from '../../../../../public/images/about/openchocolate2.png';
 import styles from './WhyChooseSection.module.css';
 
 const REASONS = [
@@ -92,7 +92,7 @@ export default function WhyChooseSection() {
             <div className={styles.imageClip}>
             <Image
               src={cacaoImage}
-              alt="A ripe cacao pod growing on the tree"
+              alt="Fresh cacao from the Mallinas farm"
               fill
               sizes="(max-width: 800px) 58vw, 34vw"
               className={styles.image}
@@ -103,7 +103,7 @@ export default function WhyChooseSection() {
             <div className={styles.imageClip}>
             <Image
               src={chocolateImage}
-              alt="Finished Mallinas dark chocolate pralines"
+              alt="A selection of handcrafted Mallinas pralines"
               fill
               sizes="(max-width: 800px) 36vw, 20vw"
               className={styles.image}
@@ -114,9 +114,7 @@ export default function WhyChooseSection() {
 
         <div className={styles.content}>
           <h2 id="why-choose-title">
-            What makes
-            <br />
-            us different?
+            What Makes Us Different?
           </h2>
 
           <ul className={styles.reasonList}>

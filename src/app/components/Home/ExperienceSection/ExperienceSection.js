@@ -2,13 +2,13 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
-import giftingImage from '../../../images/home/gifting.png';
+import giftingImage from '../../../../../public/images/products/gifting5.png';
 import pralinesImage from '../../../images/home/prallins.png';
 import styles from './ExperienceSection.module.css';
 
 const collectionImage = '/images/home/collection/Mallinas Chocolate Collection .png';
 
-const HEADING_WORDS = ['A', 'Little', 'Chocolate.', 'A', 'Thousand', 'Moments.'];
+const HEADING_WORDS = ['A', 'Little', 'Chocolate.', 'A Thousand', 'Moments.'];
 
 const EXPERIENCES = [
   {
@@ -98,10 +98,11 @@ export default function ExperienceSection() {
 
       const trackStyles = window.getComputedStyle(track);
       const trackGap = Number.parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
-      const tileStep = firstCard.offsetWidth + trackGap;
+      const horizontalStep = firstCard.offsetWidth + trackGap;
+      const verticalStep = firstCard.offsetHeight + trackGap;
       const totalSteps = cardsRef.current.length - 1;
-      const distanceX = tileStep * totalSteps;
-      const distanceY = tileStep * totalSteps;
+      const distanceX = horizontalStep * totalSteps;
+      const distanceY = verticalStep * totalSteps;
       track.style.transform = `translate3d(${(-distanceX * progress).toFixed(2)}px, ${(-distanceY * progress).toFixed(2)}px, 0)`;
 
       cardsRef.current.forEach((card) => {
@@ -152,15 +153,17 @@ export default function ExperienceSection() {
                 className={styles.card}
                 style={{ '--card-index': index }}
               >
-            <Image
-              src={experience.image}
-              alt={experience.alt}
-              fill
-              sizes="(max-width: 820px) 92vw, 31vw"
-              className={styles.cardImage}
-              placeholder={typeof experience.image === 'string' ? 'empty' : 'blur'}
-            />
-            <div className={styles.cardShade} />
+            <div className={styles.cardMedia}>
+              <Image
+                src={experience.image}
+                alt={experience.alt}
+                fill
+                sizes="(max-width: 820px) 92vw, 31vw"
+                className={styles.cardImage}
+                placeholder={typeof experience.image === 'string' ? 'empty' : 'blur'}
+              />
+              <div className={styles.cardShade} />
+            </div>
 
             <div className={styles.cardCopy}>
               <h3>{experience.title}</h3>

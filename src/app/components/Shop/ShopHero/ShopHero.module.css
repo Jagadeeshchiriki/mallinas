@@ -44,10 +44,10 @@
 .heroTitle {
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
-  font-weight: 800;
+  font-weight: 500;
   color: #FFFFFF;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   margin-bottom: 0.85rem;
   line-height: 1.15;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);

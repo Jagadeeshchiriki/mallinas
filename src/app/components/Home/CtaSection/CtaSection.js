@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import bannerImg from '../../../images/home/cta_1.png';
+// import bannerImg from '../../../../../public/images/home/cta2.png';
 import styles from './CtaSection.module.css';
 
 export default function CtaSection() {
@@ -32,7 +33,7 @@ export default function CtaSection() {
     const section = sectionRef.current;
     const footer = section?.nextElementSibling;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!section || !footer || reducedMotion.matches) return undefined;
+    if (!section || !footer) return undefined;
 
     let frameId = null;
 
@@ -41,11 +42,15 @@ export default function CtaSection() {
       const viewportHeight = window.innerHeight;
       const footerTop = footer.getBoundingClientRect().top;
       const progress = Math.min(1, Math.max(0, (viewportHeight - footerTop) / viewportHeight));
+      const contentExitProgress = Math.min(1, progress / 0.55);
+      const contentOpacity = reducedMotion.matches
+        ? (progress > 0.02 ? 0 : 1)
+        : 1 - contentExitProgress;
 
       section.style.setProperty('--footer-progress', progress.toFixed(3));
       section.style.setProperty('--cta-depth-scale', (1 - progress * 0.16).toFixed(3));
       section.style.setProperty('--cta-depth-shift', `${Math.round(progress * -180)}px`);
-      section.style.setProperty('--cta-depth-opacity', (1 - progress * 0.62).toFixed(3));
+      section.style.setProperty('--cta-depth-opacity', contentOpacity.toFixed(3));
       section.style.setProperty('--cta-image-shift', `${(progress * -6).toFixed(2)}vh`);
     };
 
