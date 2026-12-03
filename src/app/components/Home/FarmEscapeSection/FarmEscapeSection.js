@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from './FarmEscapeSection.module.css';
 import stayImage from '../../../../../public/images/home/farmtoescape/stayhome2.png';
-import diningImage from '../../../../../public/images/home/farmtoescape/farmdining.png';
+import diningImage from '../../../../../public/images/home/farmtoescape/farmdining1.png';
 import trailsImage from '../../../../../public/images/home/farmtoescape/canopy.png';
 import experienceImage from '../../../../../public/images/home/farmtoescape/chocolate.png';
 import poolImage from '../../../../../public/images/home/farmtoescape/poolside.png';
@@ -87,8 +87,9 @@ export default function FarmEscapeSection() {
               A Farm Escape
             </h2>
             <p className={styles.desc}>
-              <span className={styles.descHighlight}>5 </span> curated experiences from our Godavari cocoa estate — where nature,
-              slow craft, and genuine warmth come together in one living sanctuary.
+              {/* <span className={styles.descHighlight}>5 </span> */}
+               A collection of curated 
+              experiences at our Godavari cocoa estate, where nature, slow craft, and genuine warmth come together in one living sanctuary.
             </p>
           </div>
         </div>

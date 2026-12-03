@@ -1,12 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCart } from '../../context/CartContext';
 import styles from './CartDrawer.module.css';
 
 export default function CartDrawer() {
+  const router = useRouter();
   const {
     items,
     isOpen,
@@ -16,8 +18,6 @@ export default function CartDrawer() {
     totalCount,
     subtotal,
   } = useCart();
-
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   // Close drawer on Escape key
   useEffect(() => {
@@ -30,8 +30,8 @@ export default function CartDrawer() {
   }, [isOpen, closeCart]);
 
   const handleCheckout = () => {
-    setCheckoutNotice(true);
-    setTimeout(() => setCheckoutNotice(false), 3000);
+    closeCart();
+    router.push('/checkout');
   };
 
   return (
@@ -162,12 +162,6 @@ export default function CartDrawer() {
               <span>₹{subtotal.toFixed(2)}</span>
             </div>
           </div>
-
-          {checkoutNotice && (
-            <p className={styles.checkoutNotice}>
-              Thank you! Redirecting or preparing your order of ₹{subtotal.toFixed(2)}.
-            </p>
-          )}
 
           <button
             type="button"

@@ -6,7 +6,7 @@ import giftingImage from '../../../../../public/images/products/gifting5.png';
 import pralinesImage from '../../../images/home/prallins.png';
 import styles from './ExperienceSection.module.css';
 
-const collectionImage = '/images/home/collection/Mallinas Chocolate Collection .png';
+const collectionImage = '/images/home/collection/allcollection2.png';
 
 const HEADING_WORDS = ['A', 'Little', 'Chocolate.', 'A Thousand', 'Moments.'];
 

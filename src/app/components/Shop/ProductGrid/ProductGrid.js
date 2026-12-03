@@ -16,6 +16,8 @@ import milkHazelnutImage from '../../../../../public/images/products/milk-50-haz
 import darkPralineImage from '../../../../../public/images/products/prallins1.png';
 import milkPralineImage from '../../../../../public/images/products/taste-milk-praline.png';
 import milkCoffeeImage from '../../../../../public/images/products/milkcofee2.png';
+import milkAlmondImage from '../../../../../public/images/products/milk_almond1.png';
+import milkCashenutsImage from '../../../../../public/images/products/milkc_chashenuts.png';
 
 
 const PRODUCTS = [
@@ -35,7 +37,7 @@ const PRODUCTS = [
   },
   {
     id: 'milk-classic',
-    name: 'Milk Chocolate',
+    name: '50% Milk Chocolate',
     price: 'Rs. 200.00',
     priceVal: 200,
     image: milkClassicImage,
@@ -56,7 +58,7 @@ const PRODUCTS = [
   },
   {
     id: 'dark-almond',
-    name: 'Almond Dark Chocolate',
+    name: 'Almonds Dark Chocolate',
     price: 'Rs. 200.00',
     priceVal: 200,
     image: darkAlmondImage,
@@ -78,7 +80,7 @@ const PRODUCTS = [
 
   {
     id: 'milk-hazelnut',
-    name: 'Hazelnut Milk Chocolate',
+    name: 'Hazelnuts Milk Chocolate',
     price: 'Rs. 200.00',
     priceVal: 200,
     image: milkHazelnutImage,
@@ -89,6 +91,20 @@ const PRODUCTS = [
   price: 'Rs. 200.00',
   priceVal: 200,
   image: milkCoffeeImage,
+},
+{
+  id: 'milk-almond',
+  name: ' Almonds Milk Chocolate',
+  price: 'Rs. 200.00',
+  priceVal: 200,
+  image: milkAlmondImage,
+},
+{
+  id: 'milk-cashenuts',
+  name: 'Cashewnuts Milk Chocolate',
+  price: 'Rs. 200.00',
+  priceVal: 200,
+  image: milkCashenutsImage,
 },
 
   {

@@ -8,7 +8,7 @@ import styles from './TryMoreTaste.module.css';
 
 // Statically imported images
 import tasteDarkchocolate from '../../../../../public/images/products/dark2-100.png';
-import tasteRaspberry from '../../../../../public/images/products/milk-50.jpg';
+import tasteRaspberry from '../../../../../public/images/products/milk_almond1.png';
 import tasteBlueberry from '../../../../../public/images/products/dark-80.png';
 import tastemilkchocolate from '../../../../../public/images/products/milkchocolate.png';
 import tasteHazelnutDark from '../../../../../public/images/products/dark-90.png';
@@ -31,13 +31,7 @@ const PRODUCTS = [
     price: 'Rs. 200.00',
     image: tasteDarkchocolate,
   },
-  {
-    id: 'milk-50',
-    name: '50% Milk Chocolate',
-    subtitle: 'A balanced blend of rich cacao and smooth, creamy milk',
-    price: 'Rs. 200.00',
-    image: tasteRaspberry,
-  },
+ 
   {
     id: 'dark-80',
     name: '80% Dark Chocolate',
@@ -46,8 +40,8 @@ const PRODUCTS = [
     image: darkchocolate80,
   },
   {
-    id: 'milk-classic',
-    name: 'Milk chocolate',
+    id: 'milk-50',
+    name: '50% Milk chocolate',
     subtitle: 'Classic creamy milk chocolate with a soft, velvety melt',
     price: 'Rs. 200.00',
     image: tastemilkchocolate,
@@ -86,6 +80,13 @@ const PRODUCTS = [
     subtitle: 'Intense cacao with rich flavour and a refined dark chocolate finish',
     price: 'Rs. 200.00',
     image: antioxidant,
+  },
+   {
+    id: 'milk-almond',
+    name: 'Almond Milk Chocolate',
+    subtitle: 'A balanced blend of rich cacao and smooth, creamy milk',
+    price: 'Rs. 200.00',
+    image: tasteRaspberry,
   },
   {
     id: 'dark-cashew',
