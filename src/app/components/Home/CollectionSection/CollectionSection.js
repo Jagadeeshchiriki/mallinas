@@ -7,11 +7,11 @@ import styles from './CollectionSection.module.css';
 
 // Statically imported images per project rule
 import darkCollectionImg from '../../../../../public/images/home/collection/dark2.png';
-import milkCollectionImg from '../../../../../public/images/home/collection/milkcollection3.png';
+import milkCollectionImg from '../../../../../public/images/home/collection/milkcollection1.png';
 import pralinesCollectionImg from '../../../../../public/images/home/collection/prallins4.png';
 import giftingCollectionImg from '../../../../../public/images/home/collection/gifting4.png';
 import allCollectionImg from '../../../../../public/images/home/collection/allcollection.png';
-import premiumCollectionImg from '../../../../../public/images/home/collection/premuimcollection3.png';
+import premiumCollectionImg from '../../../../../public/images/home/collection/premiumcollection2.png';
 import cocoaPowderCollectionImg from '../../../../../public/images/home/collection/cocoa_powder.png';
 import cocoaButterCollectionImg from '../../../../../public/images/home/collection/cocoabutter5.png';
 const COLLECTIONS = [

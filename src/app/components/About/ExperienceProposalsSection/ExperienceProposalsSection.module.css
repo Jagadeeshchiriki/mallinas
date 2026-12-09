@@ -32,8 +32,8 @@
 }
 
 .intro {
-  width: 48%;
-  margin: clamp(2.5rem, 4vw, 4rem) auto 0;
+  width: 47%;
+  margin: clamp(2.5rem, 4vw, 1rem) auto 0;
 }
 
 .introCopy {
@@ -42,10 +42,11 @@
 
 .introCopy p {
   margin: 0;
-  color: #000000;
-  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  color: #242222;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.8;
+  letter-spacing: -0.02em;
 }
 
 .gallery {
@@ -81,12 +82,12 @@
 
 .experienceCopy {
   padding: 1.5rem 0.25rem 0;
-  text-align: center;
+  text-align: left;
 }
 
 .experienceCopy h3 {
   margin: 0 0 0.8rem;
-  color: #000000;
+  color: #242222;
   font-family: var(--font-heading);
   font-size: clamp(1.45rem, 2vw, 2.1rem);
   font-weight: 400;
@@ -95,11 +96,13 @@
 }
 
 .includes {
+  width: 80%;
   margin: 0;
-  color: #000000;
-  font-size: 0.96rem;
+  color: #242222;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
   font-weight: 400;
   line-height: 1.55;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 1000px) {

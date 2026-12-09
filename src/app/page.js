@@ -8,6 +8,7 @@ import OriginValuesSection from './components/Home/OriginValuesSection/OriginVal
 import WhyMallinasSection from './components/Home/WhyMallinasSection/WhyMallinasSection';
 import ExperienceSection from './components/Home/ExperienceSection/ExperienceSection';
 import FarmingSection from './components/Home/FarmingSection/FarmingSection';
+import MakingSection from './components/Home/MakingSection/MakingSection';
 import VisualDiarySection from './components/Home/VisualDiarySection/VisualDiarySection';
 import TryMoreTaste from './components/Home/TryMoreTaste/TryMoreTaste';
 import NewsletterSection from './components/Home/NewsletterSection/NewsletterSection';
@@ -46,13 +47,16 @@ export default function HomePage() {
       {/* 6. Farming: Fullscreen scroll-expand video with chocomaking.mp4 */}
       <FarmingSection />
 
-      {/* 7. Gallery: THE VISUAL DIARY (Moments from the soil, craft, and stay) */}
+      {/* 7. Making: scroll-led cacao-to-chocolate image story */}
+      <MakingSection />
+
+      {/* 8. Gallery: THE VISUAL DIARY (Moments from the soil, craft, and stay) */}
       {/* <VisualDiarySection /> */}
 
-      {/* 8. Products: TRY MORE TASTE (10 Chocolates with Drag & Arrow navigation) */}
+      {/* 9. Products: TRY MORE TASTE (10 Chocolates with Drag & Arrow navigation) */}
       <TryMoreTaste />
 
-      {/* 9. Newsletter: STAY IN THE LOOP */}
+      {/* 10. Newsletter: STAY IN THE LOOP */}
       {/* <NewsletterSection /> */}
     </div>
   );

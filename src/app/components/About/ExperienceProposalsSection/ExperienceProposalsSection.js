@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import groveImage from '../../../../../public/images/home/farmtoescape/canopy.png';
 import estateImage from '../../../../../public/images/about/openchocolated3.png';
-import craftImage from '../../../../../public/images/about/cocoacrop2.png';
+import craftImage from '../../../../../public/images/about/cocoacut.png';
 
 import styles from './ExperienceProposalsSection.module.css';
 
