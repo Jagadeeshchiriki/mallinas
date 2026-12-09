@@ -4,10 +4,10 @@ import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from './FarmEscapeSection.module.css';
 import stayImage from '../../../../../public/images/home/farmtoescape/stayhome2.png';
-import diningImage from '../../../../../public/images/home/farmtoescape/farmdining1.png';
+import diningImage from '../../../../../public/images/home/farmtoescape/farmdining3.png';
 import trailsImage from '../../../../../public/images/home/farmtoescape/canopy.png';
-import experienceImage from '../../../../../public/images/home/farmtoescape/chocolate.png';
-import poolImage from '../../../../../public/images/home/farmtoescape/poolside.png';
+import experienceImage from '../../../../../public/images/home/farmtoescape/chocolate2.png';
+import poolImage from '../../../../../public/images/home/farmtoescape/poolside1.png';
 
 const ESCAPES = [
   {
@@ -26,7 +26,7 @@ const ESCAPES = [
   },
   {
     id: 'trails',
-    title: 'Canopy Trails',
+    title: 'A Walk in Nature',
     subtitle: 'Guided botanical walks through flowering cocoa trees and bird sanctuaries.',
     tagline: 'Nature Trails',
     image: trailsImage,

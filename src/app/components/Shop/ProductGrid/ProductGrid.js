@@ -1,135 +1,20 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '../../../context/CartContext';
+import { PRODUCTS } from '../../../data/products';
 import styles from './ProductGrid.module.css';
-import dark100Image from '../../../../../public/images/products/dark2-100.png';
-import dark80Image from '../../../../../public/images/products/dark3-80.png';
-import milkClassicImage from '../../../../../public/images/products/milkchocolate.png';
-import dark90Image from '../../../../../public/images/products/dark1-90.png';
-import monkfruitImage from '../../../../../public/images/products/monkfruit2.png';
-import darkAlmondImage from '../../../../../public/images/products/Dark chocolate_Almonds.jpeg';
-import mangoImage from '../../../../../public/images/products/mangochocolate.png';
-import antioxidantImage from '../../../../../public/images/products/anti-oxdiant2.png';
-import milkHazelnutImage from '../../../../../public/images/products/milk-50-hazelnut.jpg';
-import darkPralineImage from '../../../../../public/images/products/prallins1.png';
-import milkPralineImage from '../../../../../public/images/products/taste-milk-praline.png';
-import milkCoffeeImage from '../../../../../public/images/products/milkcofee2.png';
-import milkAlmondImage from '../../../../../public/images/products/milk_almond1.png';
-import milkCashenutsImage from '../../../../../public/images/products/milkc_chashenuts.png';
-
-
-const PRODUCTS = [
-  {
-    id: 'dark-100',
-    name: '100% Dark Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: dark100Image,
-  },
-  {
-    id: 'dark-80',
-    name: '80% Dark Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: dark80Image,
-  },
-  {
-    id: 'milk-classic',
-    name: '50% Milk Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: milkClassicImage,
-  },
-  {
-    id: 'dark-90',
-    name: '90% Dark Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: dark90Image,
-  },
-  {
-    id: 'monkfruit',
-    name: 'Monk Fruit Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: monkfruitImage,
-  },
-  {
-    id: 'dark-almond',
-    name: 'Almonds Dark Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: darkAlmondImage,
-  },
-  {
-    id: 'mango',
-    name: 'Mango Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: mangoImage,
-  },
-  {
-    id: 'antioxidant',
-    name: 'Antioxidant Reserve',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: antioxidantImage,
-  },
-
-  {
-    id: 'milk-hazelnut',
-    name: 'Hazelnuts Milk Chocolate',
-    price: 'Rs. 200.00',
-    priceVal: 200,
-    image: milkHazelnutImage,
-  },
-  {
-  id: 'milk-coffee',
-  name: 'Milk Coffee Chocolate',
-  price: 'Rs. 200.00',
-  priceVal: 200,
-  image: milkCoffeeImage,
-},
-{
-  id: 'milk-almond',
-  name: ' Almonds Milk Chocolate',
-  price: 'Rs. 200.00',
-  priceVal: 200,
-  image: milkAlmondImage,
-},
-{
-  id: 'milk-cashenuts',
-  name: 'Cashewnuts Milk Chocolate',
-  price: 'Rs. 200.00',
-  priceVal: 200,
-  image: milkCashenutsImage,
-},
-
-  {
-    id: 'dark-praline',
-    name: 'Artisan Dark Praline',
-    price: 'Rs. 40.00',
-    priceVal: 40,
-    image: darkPralineImage,
-  },
-  {
-    id: 'milk-praline',
-    name: 'Silky Milk Praline',
-    price: 'Rs. 40.00',
-    priceVal: 40,
-    image: milkPralineImage,
-  },
-];
 
 const ITEMS_PER_PAGE = 12;
 
 const ALL_PRODUCTS = [
-  ...PRODUCTS,
+  ...PRODUCTS.map((product) => ({ ...product, productId: product.id })),
   ...PRODUCTS.map((product) => ({
     ...product,
     id: `${product.id}-page2`,
+    productId: product.id,
   })),
 ];
 
@@ -137,9 +22,38 @@ export default function ProductGrid() {
   const { addItem } = useCart();
   const [addedNotice, setAddedNotice] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [availability, setAvailability] = useState('all');
+  const [priceRange, setPriceRange] = useState('all');
+  const [sortBy, setSortBy] = useState('featured');
 
-  const totalPages = Math.ceil(ALL_PRODUCTS.length / ITEMS_PER_PAGE);
-  const visibleProducts = ALL_PRODUCTS.slice(
+  const filteredProducts = useMemo(() => {
+    const products = ALL_PRODUCTS.filter((product) => {
+      const isAvailable = product.available !== false;
+      const matchesAvailability = availability === 'all' || isAvailable;
+      const matchesPrice =
+        priceRange === 'all' ||
+        (priceRange === 'under-100' && product.priceVal < 100) ||
+        (priceRange === '100-200' && product.priceVal >= 100 && product.priceVal <= 200) ||
+        (priceRange === 'over-200' && product.priceVal > 200);
+
+      return matchesAvailability && matchesPrice;
+    });
+
+    if (sortBy === 'name-asc') {
+      products.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'name-desc') {
+      products.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sortBy === 'price-asc') {
+      products.sort((a, b) => a.priceVal - b.priceVal);
+    } else if (sortBy === 'price-desc') {
+      products.sort((a, b) => b.priceVal - a.priceVal);
+    }
+
+    return products;
+  }, [availability, priceRange, sortBy]);
+
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+  const visibleProducts = filteredProducts.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE,
   );
@@ -158,11 +72,65 @@ export default function ProductGrid() {
   };
 
   return (
-    <section className={styles.productSection}>
+    <section id="products" className={styles.productSection}>
       <div className={styles.container}>
         {/* Section Heading */}
         <div className={styles.header}>
           <h2 className={styles.title}>Our Products</h2>
+
+          <div className={styles.filterBar} aria-label="Product filters">
+            <div className={styles.filterSide}>
+              <label className={styles.filterGroup}>
+                <select
+                  aria-label="Filter by availability"
+                  value={availability}
+                  onChange={(event) => {
+                    setAvailability(event.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <option value="all">Availability</option>
+                  <option value="in-stock">In stock</option>
+                </select>
+              </label>
+
+              <label className={styles.filterGroup}>
+                <select
+                  aria-label="Filter by price"
+                  value={priceRange}
+                  onChange={(event) => {
+                    setPriceRange(event.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <option value="all">Price</option>
+                  <option value="under-100">Under Rs. 100</option>
+                  <option value="100-200">Rs. 100 - Rs. 200</option>
+                  <option value="over-200">Over Rs. 200</option>
+                </select>
+              </label>
+            </div>
+
+            <div className={styles.filterSide}>
+              <span className={styles.filterCount}>{filteredProducts.length} items</span>
+              <label className={styles.filterGroup}>
+                <select
+                  aria-label="Sort products"
+                  value={sortBy}
+                  onChange={(event) => {
+                    setSortBy(event.target.value);
+                    setCurrentPage(1);
+                  }}
+                >
+                  <option value="featured">Sort</option>
+                  <option value="name-asc">Name: A to Z</option>
+                  <option value="name-desc">Name: Z to A</option>
+                  <option value="price-asc">Price: Low to high</option>
+                  <option value="price-desc">Price: High to low</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
 
         {/* 4-Column Grid */}
@@ -173,24 +141,32 @@ export default function ProductGrid() {
             return (
               <div key={prod.id} className={styles.card}>
                 {/* Product Image Frame */}
-                <div className={styles.imageFrame}>
+                <Link
+                  href={`/shop/${prod.productId}`}
+                  className={styles.imageFrame}
+                  aria-label={`View ${prod.name}`}
+                >
                   <Image
                     src={prod.image}
                     alt={prod.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 25vw"
+                    sizes="(max-width: 580px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, (max-width: 1500px) 25vw, 344px"
                     className={styles.productImage}
                   />
-                </div>
+                </Link>
 
                 {/* Info */}
                 <div className={styles.cardInfo}>
-                  <h3 className={styles.productName}>{prod.name}</h3>
+                  <h3 className={styles.productName}>
+                    <Link href={`/shop/${prod.productId}`}>{prod.name}</Link>
+                  </h3>
                 </div>
 
                 {/* Bottom Controls Row: Price & Add to Cart */}
                 <div className={styles.actionRow}>
-                  <div className={styles.productPrice}>{prod.price}</div>
+                  <Link href={`/shop/${prod.productId}`} className={styles.productPrice}>
+                    {prod.price}
+                  </Link>
 
                   <button
                     type="button"
@@ -210,8 +186,12 @@ export default function ProductGrid() {
           })}
         </div>
 
+        {visibleProducts.length === 0 && (
+          <p className={styles.emptyState}>No products match these filters.</p>
+        )}
+
         {/* Pagination Bar */}
-        <div className={styles.pagination} aria-label="Product pages">
+        {totalPages > 1 && <div className={styles.pagination} aria-label="Product pages">
           {Array.from({ length: totalPages }, (_, index) => {
             const page = index + 1;
             return (
@@ -237,7 +217,7 @@ export default function ProductGrid() {
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
-        </div>
+        </div>}
       </div>
     </section>
   );

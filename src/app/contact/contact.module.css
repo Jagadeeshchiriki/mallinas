@@ -27,7 +27,7 @@
   padding: 0.5rem 1.2rem;
   border-radius: var(--radius-full);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.05em;
   margin-bottom: var(--space-lg);
   border: 1px solid rgba(62, 39, 35, 0.18);
@@ -46,7 +46,7 @@
 .pageHeroTitle {
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 5vw, 3.8rem);
-  font-weight: 500;
+  font-weight: 400;
   color: #242222;
   margin-bottom: var(--space-md);
 }
@@ -85,6 +85,7 @@
 .contactForm h3 {
   font-family: var(--font-heading);
   font-size: 1.5rem;
+  font-weight: 400;
   color:#242222;
   margin-bottom: var(--space-sm);
 }
@@ -113,7 +114,7 @@
 
 .formGroup label {
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-dark);
   letter-spacing: 0.02em;
 }
@@ -222,7 +223,7 @@
   color: #FFFFFF;
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 400;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   transition: transform var(--transition-base), background-color var(--transition-base);
 }
@@ -300,7 +301,7 @@
 .faq :global(.section-header h2) {
   color: #242222;
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 

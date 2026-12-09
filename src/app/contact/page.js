@@ -15,7 +15,7 @@ export default function ContactPage() {
       <section className={styles.pageHero}>
         <div className="container">
           <h1 className={styles.pageHeroTitle}>
-            Get in <span>Touch</span>
+            Get in Touch
           </h1>
           <p className={styles.pageHeroDesc}>
             Have a question, want to place a custom order, or book a farm-to-bar experience?

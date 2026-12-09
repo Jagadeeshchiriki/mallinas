@@ -23,17 +23,19 @@
   position: relative;
   z-index: 1;
   width: 100%;
+  max-width: 30rem;
   animation: copyReveal 0.9s both cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .belief {
-  max-width: 42rem;
+  width: 100%;
+  max-width: 28rem;
   margin: 0;
   color: #242222;
   font-size: clamp(1rem, 1.2vw, 1.25rem);
   font-weight: 400;
-  line-height: 1.42;
-  letter-spacing: -0.025em;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
 }
 
 .title {
@@ -125,7 +127,7 @@
   }
 
   .belief {
-    max-width: 36rem;
+    max-width: 30rem;
   }
 
   .title {

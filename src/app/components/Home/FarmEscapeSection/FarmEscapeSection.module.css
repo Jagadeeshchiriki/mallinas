@@ -39,7 +39,9 @@
 .leftInner {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(1.75rem, 2.5vh, 2.25rem);
+  width: 100%;
+  max-width: 30rem;
 }
 
 .eyebrow {
@@ -55,19 +57,23 @@
   font-family: var(--font-heading);
   font-size: clamp(2.65rem, 4.9vw, 4rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   color: #242222;
   margin: 0;
   text-transform: capitalize;
+  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .desc {
   font-family: var(--font-body);
-  font-size: clamp(1.2rem, 1.1vw, 1rem);
+  font-size: clamp(1.1rem, 1.2vw, 1.25rem);
   color: rgba(0, 0, 0, 0.92);
   line-height: 1.72;
   margin: 0;
+  width: 100%;
+  max-width: 26rem;
 }
 
 .descHighlight {
@@ -209,6 +215,7 @@
   font-size: clamp(0.88rem, 1.1vw, 1rem);
   color: rgba(255, 255, 255, 0.82);
   line-height: 1.65;
+  letter-spacing: 0.01em;
   max-width: 400px;
   margin: 0;
 }
@@ -253,6 +260,10 @@
     position: relative;
     width: 100%;
     padding: 3rem 1.5rem 1.5rem;
+  }
+
+  .leftInner {
+    gap: 1.75rem;
   }
 
   .rightPanel {

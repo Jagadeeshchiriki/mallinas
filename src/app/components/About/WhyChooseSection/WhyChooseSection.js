@@ -7,6 +7,8 @@ import chocolateImage from '../../../../../public/images/about/openchocolate2.pn
 import styles from './WhyChooseSection.module.css';
 
 const REASONS = [
+  'Naturally grown cacao under coconut palms, with fallen leaves nourishing the soil.',
+  'Made from cacao beans harvested from 20-year-old trees.',
   'Single-estate cacao grown with care in the Godavari region.',
   'No unnecessary fillers, palm oil, or artificial complexity.',
   'Stone-ground slowly for a smooth texture and honest flavor.',

@@ -4,6 +4,8 @@ import Hero from './home/Hero';
 import CollectionSection from './components/Home/CollectionSection/CollectionSection';
 import JourneySection from './components/Home/JourneySection/JourneySection';
 import FarmEscapeSection from './components/Home/FarmEscapeSection/FarmEscapeSection';
+import OriginValuesSection from './components/Home/OriginValuesSection/OriginValuesSection';
+import WhyMallinasSection from './components/Home/WhyMallinasSection/WhyMallinasSection';
 import ExperienceSection from './components/Home/ExperienceSection/ExperienceSection';
 import FarmingSection from './components/Home/FarmingSection/FarmingSection';
 import VisualDiarySection from './components/Home/VisualDiarySection/VisualDiarySection';
@@ -32,8 +34,14 @@ export default function HomePage() {
       {/* 4. Sanctuary: A FARM ESCAPE ("THE STAY" Interactive Slices) */}
       <FarmEscapeSection />
 
-      {/* 5. Experiences: scroll-led moments and gifting cards */}
-      <ExperienceSection />
+      {/* 5. Product values: expanding collection banner and origin seals */}
+      <OriginValuesSection />
+
+      {/* 6. Brand story: why Mallinas chocolate */}
+      <WhyMallinasSection />
+
+      {/* 7. Experiences: scroll-led moments and gifting cards */}
+      {/* <ExperienceSection /> */}
 
       {/* 6. Farming: Fullscreen scroll-expand video with chocomaking.mp4 */}
       <FarmingSection />

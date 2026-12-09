@@ -69,6 +69,7 @@ const processSteps = [
     ],
     image: mouldingImage,
     alt: 'Tempered chocolate moulded and finished by hand',
+    loading: 'eager',
   },
 ];
 
@@ -100,7 +101,7 @@ export default function FarmToBarPage() {
 
       <section className={styles.intro} id="our-process">
         
-        <h2>Chocolate with a memory of the land.</h2>
+        <h2>Where Nature Becomes Chocolate.</h2>
         <p>
           Farm to bar means knowing where flavour begins. At Mallina&apos;s, every stage is
           connected: the shaded grove, the ripe fruit, the patient transformation of the
@@ -119,7 +120,8 @@ export default function FarmToBarPage() {
                 src={step.image}
                 alt={step.alt}
                 fill
-                sizes="(max-width: 900px) 100vw, 58vw"
+                loading={step.loading}
+                sizes="(max-width: 760px) 100vw, 50vw"
                 className={styles.chapterImage}
               />
             </div>

@@ -39,7 +39,8 @@ export default function Footer() {
                   </svg>
                 </span>
                 <span className={styles.contactText}>
-                  Karravari Savaram, Tanuku, East Godavari, Andhra Pradesh
+                  Karravari Savaram, Tanuku, East Godavari,<br />
+                  Andhra Pradesh - 534211
                 </span>
               </div>
               <div className={styles.contactItem}>

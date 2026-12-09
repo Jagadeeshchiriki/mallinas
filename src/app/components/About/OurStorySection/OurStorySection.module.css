@@ -94,7 +94,7 @@
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.04em;
-  text-transform: capitalize;
+  
   text-wrap: balance;
 }
 
@@ -104,9 +104,10 @@
 }
 
 .copy p {
-  color: #000000;
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  color: #242222;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
   line-height: 1.7;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 800px) {

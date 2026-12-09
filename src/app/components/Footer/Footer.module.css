@@ -1,9 +1,8 @@
 .footer {
   position: relative;
   z-index: 2;
-  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.5vw, 2.25rem);
-  background: #FFFFFF;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 6vw, 7rem) clamp(1.5rem, 3vw, 3rem);
+  background: transparent;
 }
 
 
@@ -19,7 +18,11 @@
 
   border-radius: 1.35rem;
   color: #000000;
-  background: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 1.25rem 3.5rem rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .grid {
@@ -172,7 +175,7 @@
 
 @media (max-width: 900px) {
   .footer {
-    padding: 1rem;
+    padding: 1.25rem;
   }
 
   .glassCard {
