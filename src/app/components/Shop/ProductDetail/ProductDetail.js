@@ -80,7 +80,7 @@ export default function ProductDetail({ product, description, relatedProducts })
         </div>
 
         <div className={styles.productInfo}>
-          <span className={styles.collectionTag}>Estate Collection</span>
+          {/* <span className={styles.collectionTag}>Estate Collection</span> */}
           <h1 id="product-title">{product.name}</h1>
           <p className={styles.price}>{product.price}</p>
           <p className={styles.weight}>Weight: 50g</p>
