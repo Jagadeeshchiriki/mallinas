@@ -117,7 +117,7 @@ export default function MakingSection() {
 
         <div className={styles.content}>
           <div className={styles.headingWrap}>
-            <h2 id="making-title">From Cacao to Chocolate</h2>
+            <h2 id="making-title">The Hands Behind Every Bar</h2>
             <div className={styles.divider} aria-hidden="true">
               <span />
               <svg viewBox="0 0 48 48">

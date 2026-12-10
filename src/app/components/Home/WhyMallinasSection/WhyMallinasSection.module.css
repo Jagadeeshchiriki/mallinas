@@ -1,5 +1,5 @@
 .section {
-  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1rem, 5vw, 5rem) clamp(2rem, 8vw, 8rem);
   background: #ffffff;
   color: #272525;
 }
@@ -79,7 +79,8 @@
 
 @media (max-width: 800px) {
   .section {
-    padding-block: 4.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 4.5rem;
   }
 
   .inner {

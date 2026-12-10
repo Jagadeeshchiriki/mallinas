@@ -45,7 +45,7 @@ export default function HomePage() {
       {/* <ExperienceSection /> */}
 
       {/* 6. Farming: Fullscreen scroll-expand video with chocomaking.mp4 */}
-      <FarmingSection />
+      {/* <FarmingSection /> */}
 
       {/* 7. Making: scroll-led cacao-to-chocolate image story */}
       <MakingSection />

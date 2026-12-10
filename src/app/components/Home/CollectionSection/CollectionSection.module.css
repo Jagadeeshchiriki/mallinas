@@ -38,8 +38,8 @@
 .gridContainer {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 0.5rem;
-  row-gap: 0.75rem;
+  column-gap: 0.7rem;
+  row-gap: 0.99rem;
   width: 100%;
 }
 
