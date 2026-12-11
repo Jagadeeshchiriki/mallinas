@@ -20,7 +20,7 @@ const ESCAPES = [
   {
     id: 'dining',
     title: 'Farm Dining',
-    subtitle: 'Estate-baked sourdough, tropical fruit preserves, and fresh cocoa infusions.',
+    subtitle: 'Traditional Godavari meals served in a peaceful, green farm setting.',
     tagline: 'Farm to Table',
     image: diningImage,
   },
@@ -41,7 +41,7 @@ const ESCAPES = [
   {
   id: 'pool',
   title: 'The Poolside',
-  subtitle: 'Unwind in tranquil waters, surrounded by lush greenery and the serenity of nature.',
+  subtitle: 'Relax by the pool, enjoy the refreshing water, and soak in the beauty of nature around you.',
   tagline: 'Relax & Refresh',
   image: poolImage,
 },

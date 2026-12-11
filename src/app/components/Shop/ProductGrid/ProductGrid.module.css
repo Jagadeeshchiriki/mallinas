@@ -44,7 +44,7 @@
 .filterCount {
   color: #4a4747;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 1.1rem;
   white-space: nowrap;
 }
 
@@ -57,7 +57,7 @@
   background: transparent;
   color: #4a4747;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 1.1rem;
   cursor: pointer;
 }
 

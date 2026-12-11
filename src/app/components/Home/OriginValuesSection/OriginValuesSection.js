@@ -80,7 +80,7 @@ export default function OriginValuesSection() {
         </div>
       </div>
 
-      <div className={styles.valuesGrid}>
+      {/* <div className={styles.valuesGrid}>
         {VALUES.map((value) => (
           <article className={styles.valueCard} key={value.title}>
             <div className={styles.seal}>
@@ -95,7 +95,7 @@ export default function OriginValuesSection() {
             <h2>{value.title}</h2>
           </article>
         ))}
-      </div>
+      </div> */}
     </section>
   );
 }

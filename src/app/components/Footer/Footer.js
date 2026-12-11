@@ -94,7 +94,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className={styles.bottomBar}>
-          <p>© {new Date().getFullYear()} Mallina&apos;s Chocolates. All Rights Reserved. Soil To Sweetness • Single Origin Farm To Bar.</p>
+          <p>© {new Date().getFullYear()} Mallina&apos;s Chocolates. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

@@ -104,7 +104,7 @@ export default function FarmToBarPage() {
         <h2>Where Nature Becomes Chocolate.</h2>
         <p>
           Farm to bar means knowing where flavour begins. At Mallina&apos;s, every stage is
-          connected: the shaded grove, the ripe fruit, the patient transformation of the
+          connected: the shaded grove, the ripe fruit, the patience transformation of the
           bean, and the final craft of the bar.
         </p>
       </section>

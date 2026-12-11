@@ -7,14 +7,14 @@
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(3rem, 7vw, 7.5rem);
+  gap: clamp(5rem, 8vw, 10.5rem);
   align-items: center;
-  width: min(100%, 86rem);
+  width: min(100%, 97rem);
   margin: 0 auto;
 }
 
 .copy {
-  max-width: 37rem;
+  max-width: 35rem;
 }
 
 .copy h2 {
@@ -22,7 +22,7 @@
   color: #252323;
   font-family: var(--font-heading);
   font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.025em;
   text-transform: capitalize;

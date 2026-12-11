@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
-import logoImage from '../../images/home/logo.png';
+import logoImage from '../../../../public/images/logo.png';
 import whiteLogoImage from '../../images/home/logo_white.png';
 import { useCart } from '../../context/CartContext';
 import styles from './Header.module.css';

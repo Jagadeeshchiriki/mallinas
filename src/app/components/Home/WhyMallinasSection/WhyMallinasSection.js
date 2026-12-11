@@ -11,7 +11,7 @@ export default function WhyMallinasSection() {
           <h2 id="why-mallinas-title">Why Mallinas Chocolate?</h2>
           <p>
             At Mallinas, every chocolate begins with cacao grown in the Godavari region and
-            cared for through each stage of its journey. From thoughtful farming and patient
+            cared for through each stage of its journey. From thoughtful farming and patience
             fermentation to slow refining and careful finishing, we keep the process close to
             the source. The result is a collection with honest flavour, smooth texture, and a
             true sense of where it came from.

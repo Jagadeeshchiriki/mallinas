@@ -10,7 +10,7 @@ const EXPERIENCES = [
     id: 'cacao-grove',
     title: 'Walk the Cacao Grove',
     experience:
-      'Step beneath the estate canopy, meet cacao at the tree, and learn how soil, shade, and patient farming shape every harvest.',
+      'Step beneath the estate canopy, meet cacao at the tree, and learn how soil, shade, and patience farming shape every harvest.',
     includes:
       'A guided farm walk, a close look at ripe cacao pods, seasonal farm stories, and a tasting of estate chocolate.',
     image: groveImage,

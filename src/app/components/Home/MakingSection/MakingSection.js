@@ -120,9 +120,12 @@ export default function MakingSection() {
             <h2 id="making-title">The Hands Behind Every Bar</h2>
             <div className={styles.divider} aria-hidden="true">
               <span />
-              <svg viewBox="0 0 48 48">
-                <path d="M24 42C12 35 8 22 12 7c14 2 23 12 24 25-3 5-7 8-12 10Z" />
-                <path d="M13 9c8 7 13 16 11 33M17 17l9-3M20 24l10-3M21 31l10-2" />
+              <svg viewBox="0 0 64 64">
+                <path d="M32 4v14" />
+                <path d="M31.5 17C25 7 14 8 6 25c10-1 19-5 25.5-15Z" />
+                <path d="M32.5 17C39 7 50 8 58 25c-10-1-19-5-25.5-15Z" />
+                <path d="M32 17c-11 2-14 16-11 29 2 7 7 13 11 16 4-3 9-9 11-16 3-13 0-27-11-29Z" />
+                <path d="M28 24c-4 10-3 22 1 30M36 24c4 10 3 22-1 30" />
               </svg>
               <span />
             </div>
