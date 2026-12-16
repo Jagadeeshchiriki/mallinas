@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import logoImage from '../../images/home/logo.png';
+import logoImage from '../../../../public/images/logo.png';
 import styles from './Footer.module.css';
 
 export default function Footer() {

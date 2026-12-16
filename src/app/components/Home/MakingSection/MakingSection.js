@@ -5,7 +5,7 @@ import Image from 'next/image';
 import backgroundImage from '../../../../../public/images/home/making/handcocao.webp';
 import harvestImage from '../../../../../public/images/home/making/cocaocrop.png';
 import grindingImage from '../../../../../public/images/home/making/grinding.png';
-import finishedImage from '../../../../../public/images/home/making/Finished_Chocolate.jpg';
+import finishedImage from '../../../../../public/images/home/making/Finished_Chocolate2.png';
 import styles from './MakingSection.module.css';
 
 const MAKING_STAGES = [
