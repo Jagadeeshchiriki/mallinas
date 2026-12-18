@@ -77,6 +77,14 @@
   transform: scale(1.025);
 }
 
+@media (min-width: 1200px) and (max-width: 1300px) {
+  .copy p {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+  }
+}
+
 @media (max-width: 800px) {
   .section {
     padding-top: 1.5rem;
