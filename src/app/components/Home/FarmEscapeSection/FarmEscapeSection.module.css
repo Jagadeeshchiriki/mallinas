@@ -246,53 +246,138 @@
 /* ============================================================
    MOBILE — native horizontal swipe
    ============================================================ */
-@media (max-width: 860px) {
-  .outerWrapper {
-    height: auto !important;
+@media (min-width: 861px) and (max-width: 1400px) {
+  .leftPanel {
+    width: 38%;
+    padding-inline: clamp(2rem, 3.25vw, 3rem);
   }
 
+  .rightPanel {
+    left: 38%;
+  }
+
+  .heading {
+    max-width: 100%;
+    font-size: clamp(2.6rem, 4.2vw, 3.65rem);
+    line-height: 1.04;
+    white-space: normal;
+  }
+
+  .desc {
+    max-width: 23rem;
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    line-height: 1.62;
+  }
+
+  .cardStrip {
+    flex-basis: clamp(42px, 4vw, 54px);
+  }
+}
+
+@media (max-width: 860px) {
   .stickyContainer {
-    position: relative;
-    height: auto;
+    position: sticky;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
   }
 
   .leftPanel {
     position: relative;
+    inset: auto;
     width: 100%;
-    padding: 3rem 1.5rem 1.5rem;
+    flex: 0 0 auto;
+    padding: clamp(1.5rem, 5vh, 2.75rem) clamp(1.25rem, 5vw, 2rem) clamp(1rem, 3vh, 1.5rem);
   }
 
   .leftInner {
-    gap: 1.75rem;
+    max-width: 42rem;
+    gap: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  .heading {
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+    line-height: 1.02;
+    white-space: normal;
+  }
+
+  .desc {
+    max-width: 38rem;
+    font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+    line-height: 1.52;
   }
 
   .rightPanel {
     position: relative;
+    inset: auto;
     left: 0;
-    right: 0;
-    top: auto;
-    bottom: auto;
-    height: 62vh;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
   }
 
-  .cardActive,
-  .cardStrip {
-    flex: 0 0 85vw !important;
-    min-width: 85vw !important;
+  .cardActive {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
     height: 100%;
-    scroll-snap-align: start;
-    border-radius: 0 !important;
-    clip-path: none !important;
-    -webkit-clip-path: none !important;
-    transition: none;
+  }
+
+  .cardStrip {
+    flex: 0 0 clamp(30px, 9vw, 42px) !important;
+    min-width: clamp(30px, 9vw, 42px) !important;
+    height: 100%;
     cursor: default;
   }
 
-  .stripLabel {
-    display: none;
+  .stripTitle {
+    font-size: clamp(0.58rem, 2.4vw, 0.7rem);
+    letter-spacing: 0.1em;
+  }
+
+  .cardContent {
+    padding: clamp(1.25rem, 5vw, 2rem);
+  }
+
+  .cardTitle {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .cardDesc {
+    font-size: clamp(0.82rem, 3.4vw, 0.95rem);
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 700px) {
+  .leftPanel {
+    padding-top: 1.25rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .heading {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .desc {
+    font-size: 0.88rem;
+    line-height: 1.42;
+  }
+
+  .cardStrip {
+    flex-basis: 28px !important;
+    min-width: 28px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardImage {
+    transition: none;
+  }
+
+  .cardContent {
+    animation: none;
   }
 }
