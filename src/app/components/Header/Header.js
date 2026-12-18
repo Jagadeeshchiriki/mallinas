@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/about', label: 'OUR STORY', subtitle: 'Soil to sweetness & 25 yrs of organic farming' },
   { href: '/shop', label: 'SHOP', subtitle: 'Single-origin bars, pralines & gift boxes' },
   { href: '/farm-to-bar', label: 'FARM TO BAR', subtitle: 'Farm sanctuary & hands-on masterclasses' },
+  { href: '/farm-stay', label: 'FARM STAY', subtitle: 'A quiet escape within our cocoa estate' },
   { href: '/contact', label: 'CONTACT', subtitle: 'Godavari farm estate & bespoke gifting' },
 ];
 
@@ -23,7 +24,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isHomePage = pathname === '/' || pathname === '/home';
-  const hasTransparentHeader = isHomePage && !scrolled;
+  const hasHeroHeader = isHomePage;
+  const hasTransparentHeader = hasHeroHeader && !scrolled;
   const headerLogo = hasTransparentHeader ? whiteLogoImage : logoImage;
 
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function Header() {
 
   return (
     <header
-      className={`${styles.headerWrapper} ${hasTransparentHeader ? styles.headerDarkHero : ''} ${isHomePage && scrolled ? styles.headerScrolled : ''}`}
+      className={`${styles.headerWrapper} ${hasTransparentHeader ? styles.headerDarkHero : ''} ${hasHeroHeader && scrolled ? styles.headerScrolled : ''}`}
     >
       {/* Main Navbar */}
       <div className={styles.headerNav}>
@@ -76,7 +78,8 @@ export default function Header() {
               alt="Mallinas Chocolates"
               width={145}
               height={53}
-              priority
+              loading="eager"
+              fetchPriority="high"
               className={styles.brandLogoImg}
             />
           </Link>

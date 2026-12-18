@@ -65,13 +65,90 @@
 
 /* Contact Layout */
 .contactSection {
-  padding: var(--space-sm) 0 var(--space-4xl);
+  padding: var(--space-sm) 0 0;
   background: var(--color-cream);
 }
 
 .contactGrid {
   max-width: 900px;
   margin: 0 auto;
+}
+
+.contactDetails {
+  width: min(100%, 76rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+}
+
+.detailsEyebrow {
+  margin: 0 0 1rem;
+  color: #8a532f;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.detailsIntro h2 {
+  margin: 0 0 1.25rem;
+  color: #242222;
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.detailsIntro > p:last-child {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--color-dark-soft);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(2rem, 3vw, 3.5rem);
+  font-style: normal;
+  text-align: center;
+}
+
+.detailItem {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #2f2926;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.detailItem[href^='mailto:'] span:last-child {
+  white-space: nowrap;
+}
+
+.detailIcon {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  color: #232222;
+}
+
+.detailIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Contact Form */
@@ -179,7 +256,7 @@
 
 /* Map Section */
 .mapSection {
-  padding: var(--space-4xl) 0;
+  padding: var(--space-lg) 0 var(--space-4xl);
   background: var(--color-cream);
 }
 
@@ -319,7 +396,22 @@
   }
 }
 
+@media (max-width: 800px) {
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .detailItem {
+    padding: 1rem 0.5rem;
+  }
+}
+
 @media (max-width: 600px) {
+  .contactSection {
+    padding-inline: 0.25rem;
+  }
+
   .formGrid {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrated map of Mallinas Chocolates</title>
+  <desc id="desc">Cream illustrated local map with blue roads, a green plantation, buildings and nearby landmarks.</desc>
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8ffd2"/><stop offset="1" stop-color="#d5f4bd"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    <g id="tree">
+      <ellipse cx="0" cy="12" rx="24" ry="8" fill="#b8df91" opacity=".38"/>
+      <rect x="-3" y="3" width="6" height="18" rx="2" fill="#7ea45e"/>
+      <circle cx="-11" cy="-4" r="13" fill="#8fc95f"/><circle cx="8" cy="-6" r="15" fill="#9bd76a"/><circle cx="0" cy="-16" r="14" fill="#a9e37a"/>
+    </g>
+    <g id="house"><path d="M-13 2 0-10 13 2v14h-26Z" fill="#843c19"/><path d="M-5 16V6H5v10" fill="#fff8ec"/></g>
+    <g id="poi"><circle r="18" fill="#8a421d"/><circle r="14" fill="#9b4c22"/></g>
+  </defs>
+  <rect width="1536" height="1024" fill="#fffaf3"/>
+  <path d="M282 0h1254v505l-87-55-122 70-91-124-92 105-140-136-110 78-119-32-92 83-118-32-67-108-107 43-80-126Z" fill="url(#land)"/>
+  <path d="M280 0h1256v505l-87-55-122 70-91-124-92 105-140-136-110 78-119-32-92 83-118-32-67-108-107 43-80-126Z" fill="#b9e991" opacity=".13" filter="url(#soft)"/>
+
+  <g fill="#edf1f3" stroke="#cbd6df" stroke-width="1">
+    <path d="M44 70h19v12H44zM74 82h14v10H74zM104 55h22v15h-22zM145 88h18v12h-18zM184 67h23v16h-23z"/>
+    <path d="M61 175h13v18H61zM84 190h22v13H84zM119 161h17v17h-17zM148 206h28v15h-28zM198 171h16v13h-16z"/>
+    <path d="M415 360h15v22h-15zM444 388h22v16h-22zM473 410h17v22h-17zM505 432h29v18h-29zM548 395h15v27h-15z"/>
+    <path d="M610 452h20v24h-20zM642 470h14v19h-14zM674 438h25v34h-25zM718 476h17v22h-17zM752 450h28v18h-28z"/>
+    <path d="M823 510h18v24h-18zM854 531h22v17h-22zM892 498h16v28h-16zM925 544h25v19h-25zM963 517h16v23h-16z"/>
+    <path d="M1080 487h17v25h-17zM1113 524h23v15h-23zM1154 472h14v26h-14zM1190 505h28v17h-28zM1231 478h17v22h-17z"/>
+    <path d="M1290 543h18v22h-18zM1321 570h26v16h-26zM1364 528h15v24h-15zM1400 590h29v18h-29zM1450 551h18v20h-18z"/>
+    <path d="M210 610h18v19h-18zM245 642h25v14h-25zM281 594h15v25h-15zM322 661h29v17h-29zM364 620h18v22h-18z"/>
+    <path d="M405 704h18v25h-18zM446 730h27v17h-27zM488 682h15v28h-15zM525 747h24v18h-24zM567 709h18v24h-18z"/>
+    <path d="M1040 700h18v23h-18zM1072 744h26v15h-26zM1114 684h16v29h-16zM1152 727h24v18h-24zM1190 695h17v24h-17z"/>
+    <path d="M1240 770h18v22h-18zM1276 805h27v15h-27zM1320 748h16v26h-16zM1360 823h25v17h-25zM1404 785h18v22h-18z"/>
+  </g>
+
+  <g fill="none" stroke="#9bc2ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 33 102 72l130 8 98 65 88 45"/>
+    <path d="M38 116 147 130l121 44 92-12 80 42"/>
+    <path d="M35 255 92 190l103 36 104 70 86 81"/>
+    <path d="M67 420 154 315l116 78 113 58 110 21 107 13 121 60 140 42 151 15 164 4 141 28 159 8"/>
+    <path d="M184 302 165 411l38 88 105 54 102 91 116 42 96 93"/>
+    <path d="M314 218 294 340l85 93 47 112-12 154-38 132"/>
+    <path d="M519 138 492 222l-42 125 76 84 15 128-41 123-4 162"/>
+    <path d="M604 209 566 315l-25 116 83 67 17 123-44 146"/>
+    <path d="M683 219 649 337l-25 161 123 43 93 64-12 110"/>
+    <path d="M964 57c-26 92 8 131 89 158 110 36 174 54 263 42 75-10 133 9 220-7"/>
+    <path d="M1018 470 999 584l49 72-10 109"/>
+    <path d="M1130 520 1114 618l77 47-18 139"/>
+    <path d="M1236 424 1210 526l-19 139 104 26 78 70"/>
+    <path d="M1391 456 1373 574l22 112 103 43"/>
+    <path d="M181 760 309 807l125 16 124 65 129 40"/>
+    <path d="M286 602 246 711l-7 171 61 86"/>
+    <path d="M711 676 682 807l18 153"/>
+    <path d="M944 748 1038 765l104 69 135 8 134 59"/>
+    <path d="M1074 626 1070 790l-51 164"/>
+    <path d="M1284 646 1264 786l-5 187"/>
+    <path d="M1480 443 1461 590l38 128-8 207"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".95">
+    <path d="M67 420 154 315l116 78 113 58 110 21 107 13 121 60 140 42 151 15 164 4 141 28 159 8"/>
+    <path d="M964 57c-26 92 8 131 89 158 110 36 174 54 263 42 75-10 133 9 220-7"/>
+  </g>
+
+  <g opacity=".95">
+    <use href="#tree" x="406" y="85"/><use href="#tree" x="526" y="179"/><use href="#tree" x="675" y="93"/><use href="#tree" x="796" y="210"/>
+    <use href="#tree" x="928" y="197"/><use href="#tree" x="1072" y="112"/><use href="#tree" x="1212" y="178"/><use href="#tree" x="1378" y="102"/>
+    <use href="#tree" x="461" y="270"/><use href="#tree" x="592" y="328"/><use href="#tree" x="731" y="289"/><use href="#tree" x="870" y="348"/>
+    <use href="#tree" x="1010" y="300"/><use href="#tree" x="1145" y="352"/><use href="#tree" x="1290" y="310"/><use href="#tree" x="1431" y="366"/>
+  </g>
+
+  <g font-family="Arial, sans-serif" fill="#351b12">
+    <g transform="translate(157 96)"><use href="#poi"/><path d="M-7 7V-3L0-10 7-3V7" fill="none" stroke="#fff" stroke-width="2"/><text x="30" y="-4" font-size="18" font-weight="700">Subramanya</text><text x="30" y="18" font-size="18" font-weight="700">Swamy Mandir</text></g>
+    <g transform="translate(191 315)"><use href="#poi"/><text x="-7" y="7" font-size="20" fill="#fff">✂</text><text x="30" y="-3" font-size="17" font-weight="700">Indian Hair</text><text x="30" y="18" font-size="17" font-weight="700">Extensions</text></g>
+    <g transform="translate(600 287)"><use href="#poi"/><use href="#house" transform="scale(.7)"/><text x="28" y="-3" font-size="16" font-weight="700">Akash Puchakayala</text><text x="28" y="17" font-size="16" font-weight="700">Home</text></g>
+    <g transform="translate(1221 464)"><use href="#poi"/><text x="-9" y="7" font-size="18" fill="#fff">⌂</text><text x="30" y="-3" font-size="17" font-weight="700">Golden</text><text x="30" y="18" font-size="17" font-weight="700">Kids School</text></g>
+    <g transform="translate(1164 612)"><use href="#poi"/><use href="#house" transform="scale(.7)"/><text x="28" y="-3" font-size="16" font-weight="700">Joseph Vinithi</text><text x="28" y="17" font-size="16" font-weight="700">Kumar House</text></g>
+    <g transform="translate(315 670)"><use href="#poi"/><text x="-8" y="7" font-size="17" fill="#fff">▣</text><text x="30" y="-3" font-size="16" font-weight="700">Sri Ayyappa</text><text x="30" y="17" font-size="16" font-weight="700">Yatras Bus Service</text></g>
+    <g transform="translate(384 750)"><use href="#poi"/><text x="-7" y="7" font-size="17" fill="#fff">▦</text><text x="30" y="-3" font-size="16" font-weight="700">Prasadmcdcc's</text><text x="30" y="17" font-size="16" font-weight="700">Realestate</text></g>
+    <g transform="translate(687 795)"><use href="#poi"/><text x="-9" y="7" font-size="17" fill="#fff">⌁</text><text x="30" y="7" font-size="16" font-weight="700">Freshpod India</text></g>
+    <g transform="translate(1071 778)"><use href="#poi"/><text x="-5" y="8" font-size="24" fill="#fff">†</text><text x="30" y="-3" font-size="16" font-weight="700">New Jerusalem</text><text x="30" y="17" font-size="16" font-weight="700">Pentecostal Church</text></g>
+    <g transform="translate(1000 798)"><use href="#house"/><text x="-130" y="6" font-size="16">Durga Home</text></g>
+  </g>
+  <g transform="translate(280 842)" font-family="Arial, sans-serif"><circle r="19" fill="#8c35dd"/><text x="-11" y="7" font-size="18" fill="#fff">♟</text><text x="28" y="-3" font-size="16" fill="#4e19b5">Teachers Colony</text><text x="28" y="18" font-size="16" fill="#4e19b5">Community Hall</text></g>
+</svg>

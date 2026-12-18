@@ -1,0 +1,182 @@
+.page {
+  min-height: 100vh;
+  padding: calc(var(--header-height) + clamp(4rem, 7vw, 7rem)) 0 clamp(5rem, 9vw, 9rem);
+  overflow: hidden;
+  color: #242222;
+  background: #ffffff;
+}
+
+.intro {
+  width: min(100% - 2.5rem, 68rem);
+  margin: 0 auto clamp(4rem, 8vw, 7rem);
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0 0 2rem;
+  color: #242222;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #242222;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.experiences {
+  width: min(100% - clamp(1.5rem, 4vw, 5rem), 94rem);
+  margin: 0 auto;
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(21rem, 0.9fr);
+  min-height: clamp(25rem, 35vw, 34rem);
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+.experience:last-child {
+  margin-bottom: 0;
+}
+
+.imageLast {
+  grid-template-columns: minmax(21rem, 0.9fr) minmax(0, 1.45fr);
+}
+
+.imageLast .revealFrame {
+  order: 2;
+}
+
+.revealFrame {
+  min-height: inherit;
+}
+
+.visual {
+  position: relative;
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+  background: #f1f1f1;
+  z-index: 1;
+}
+
+.imageFirst .visual {
+  border-radius: 1.75rem;
+  clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+}
+
+.imageLast .visual {
+  border-radius: 1.75rem;
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.experienceImage {
+  object-fit: cover;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4rem, 6vw, 7rem);
+  background: transparent;
+}
+
+.copy h2 {
+  max-width: 610px;
+  margin: 0 0 2rem;
+  color: #242222;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.05vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: capitalize;
+  text-wrap: balance;
+}
+
+.copy p {
+  max-width: 610px;
+  margin: 0;
+  color: #242222;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.85;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+}
+
+@media (max-width: 1120px) {
+  .experience,
+  .imageLast {
+    grid-template-columns: minmax(0, 1.25fr) minmax(19rem, 0.9fr);
+  }
+
+  .imageLast {
+    grid-template-columns: minmax(19rem, 0.9fr) minmax(0, 1.25fr);
+  }
+
+  .copy {
+    padding: clamp(2.5rem, 4vw, 4rem);
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding-top: calc(var(--header-height) + 3rem);
+  }
+
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.7rem, 12vw, 4.25rem);
+  }
+
+  .experiences {
+    width: min(100% - 1.5rem, 44rem);
+  }
+
+  .experience,
+  .imageLast {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin-bottom: 4.5rem;
+  }
+
+  .experience:last-child {
+    margin-bottom: 0;
+  }
+
+  .revealFrame,
+  .imageLast .revealFrame {
+    order: 0;
+    min-height: clamp(18rem, 68vw, 30rem);
+  }
+
+  .visual,
+  .imageLast .visual {
+    border-radius: 1.25rem;
+    clip-path: none;
+  }
+
+  .copy {
+    padding: 2.5rem 0.75rem 0;
+  }
+
+  .copy h2 {
+    margin-bottom: 1.25rem;
+  }
+}

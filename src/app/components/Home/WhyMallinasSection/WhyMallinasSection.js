@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import collectionImage from '../../../../../public/images/home/collection/viewcollection.png';
+import collectionImage from '../../../../../public/images/home/collection/viewcollection2.png';
 import styles from './WhyMallinasSection.module.css';
 
 export default function WhyMallinasSection() {
