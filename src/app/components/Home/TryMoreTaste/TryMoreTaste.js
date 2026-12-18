@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '../../../context/CartContext';
@@ -14,6 +14,48 @@ export default function TryMoreTaste() {
   const dragRef = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0 });
   const { addItem } = useCart();
   const [addedItems, setAddedItems] = useState({});
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateArrowState = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const maxScrollLeft = track.scrollWidth - track.clientWidth;
+    setCanScrollLeft(track.scrollLeft > 2);
+    setCanScrollRight(track.scrollLeft < maxScrollLeft - 2);
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    updateArrowState();
+    track.addEventListener('scroll', updateArrowState, { passive: true });
+
+    const resizeObserver = new ResizeObserver(updateArrowState);
+    resizeObserver.observe(track);
+
+    return () => {
+      track.removeEventListener('scroll', updateArrowState);
+      resizeObserver.disconnect();
+    };
+  }, [updateArrowState]);
+
+  const scrollOneCard = (direction) => {
+    const track = trackRef.current;
+    const firstCard = track?.querySelector(`.${styles.card}`);
+    if (!track || !firstCard) return;
+
+    const trackStyles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(trackStyles.columnGap) || 0;
+    const distance = firstCard.getBoundingClientRect().width + gap;
+
+    track.scrollBy({
+      left: direction * distance,
+      behavior: 'smooth',
+    });
+  };
 
   const handlePointerDown = (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
@@ -85,7 +127,21 @@ export default function TryMoreTaste() {
         <h2 className={styles.heading}>Explore Our Chocolates</h2>
 
         <div className={styles.carouselWrapper}>
+          <button
+            type="button"
+            className={`${styles.carouselButton} ${styles.previousButton}`}
+            onClick={() => scrollOneCard(-1)}
+            disabled={!canScrollLeft}
+            aria-label="Show previous chocolate"
+            aria-controls="try-more-taste-products"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
           <div
+            id="try-more-taste-products"
             ref={trackRef}
             className={styles.track}
             onPointerDown={handlePointerDown}
@@ -149,6 +205,19 @@ export default function TryMoreTaste() {
               );
             })}
           </div>
+
+          <button
+            type="button"
+            className={`${styles.carouselButton} ${styles.nextButton}`}
+            onClick={() => scrollOneCard(1)}
+            disabled={!canScrollRight}
+            aria-label="Show next chocolate"
+            aria-controls="try-more-taste-products"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
         </div>
 
         <div className={styles.viewAllWrap}>

@@ -26,12 +26,13 @@
 /* Horizontally scrollable product row */
 .carouselWrapper {
   position: relative;
+  padding-inline: clamp(3.25rem, 4.5vw, 5rem);
 }
 
 .track {
   display: flex;
   gap: 0.5rem;
-  width: 100%;
+  width: auto;
   padding: 0.5rem 4px 1.25rem;
   overflow-x: auto;
   overflow-y: visible;
@@ -41,6 +42,60 @@
   -ms-overflow-style: none;
   cursor: grab;
   user-select: none;
+}
+
+.carouselButton {
+  position: absolute;
+  top: clamp(135px, 9vw, 177px);
+  z-index: 2;
+  width: clamp(2.75rem, 3.4vw, 3.5rem);
+  height: clamp(2.75rem, 3.4vw, 3.5rem);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #292828;
+  background: #FFFFFF;
+  border: 1px solid rgba(41, 40, 40, 0.35);
+  border-radius: 50%;
+  box-shadow: 0 5px 18px rgba(41, 40, 40, 0.12);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms ease;
+}
+
+.previousButton {
+  left: 0;
+}
+
+.nextButton {
+  right: 0;
+}
+
+.carouselButton svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carouselButton:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: #292828;
+  border-color: #292828;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carouselButton:focus-visible {
+  outline: 2px solid #292828;
+  outline-offset: 3px;
+}
+
+.carouselButton:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .track:active {
@@ -222,6 +277,10 @@
    Responsive Breakpoints
    ======================================================== */
 @media (max-width: 960px) {
+  .carouselButton {
+    top: clamp(140px, 21vw, 165px);
+  }
+
   .card {
     flex-basis: min(42vw, 330px);
     min-width: 280px;
@@ -233,8 +292,28 @@
     padding-inline: 1rem;
   }
 
+  .carouselWrapper {
+    padding-inline: 0;
+  }
+
   .track {
     gap: 0.75rem;
+  }
+
+  .carouselButton {
+    top: max(130px, 41vw);
+    width: 2.65rem;
+    height: 2.65rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+  }
+
+  .previousButton {
+    left: 0.5rem;
+  }
+
+  .nextButton {
+    right: 0.5rem;
   }
 
   .card {
@@ -244,6 +323,16 @@
 
   .heading {
     margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+
+  .carouselButton {
+    transition: none;
   }
 }
 

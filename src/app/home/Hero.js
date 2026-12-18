@@ -1,27 +1,45 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
 
 const heroMessages = [
   {
-    startTime: 0,
-    lineOne: 'Rooted in Nature',
-    lineTwo: 'Grown with Care',
+      startTime: 0,
+      lineOne: 'Rooted in Nature',
+      lineTwo: 'Grown with Care',
   },
   {
-    startTime: 6,
-    lineOne: 'Dried Under The Sun',
-    lineTwo: 'Enriched with Nature',
+      startTime: 3,
+      lineOne: 'Harvested by Hand',
+      lineTwo: 'A Gift from Nature',
   },
   {
-    startTime: 13,
-    lineOne: 'A journey from',
-    lineTwo: 'Our Farm To Your Heart',
+      startTime: 7,
+      lineOne: 'From Every Pod',
+      lineTwo: 'A Promise of Purity',
+  },
+  {
+      startTime: 10,
+      lineOne: 'Dried Under the Sun',
+      lineTwo: 'Enriched by Nature',
+  },
+  {
+      startTime: 13,
+      lineOne: 'Crafted with Passion',
+      lineTwo: 'Perfected with Patience',
+  },
+  {
+      startTime: 17,
+      lineOne: 'A Journey from',
+      lineTwo: 'Our Farm to Your Heart',
   },
 ];
 
 function getMessageIndex(currentTime) {
+  if (currentTime >= heroMessages[5].startTime) return 5;
+  if (currentTime >= heroMessages[4].startTime) return 4;
+  if (currentTime >= heroMessages[3].startTime) return 3;
   if (currentTime >= heroMessages[2].startTime) return 2;
   if (currentTime >= heroMessages[1].startTime) return 1;
   return 0;
@@ -29,10 +47,35 @@ function getMessageIndex(currentTime) {
 
 export default function Hero() {
   const [messageIndex, setMessageIndex] = useState(0);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef(null);
   const activeMessage = heroMessages[messageIndex];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    audio.play().catch(() => {
+      // Browsers can block audible autoplay until the visitor interacts.
+      setIsMusicPlaying(false);
+    });
+  }, []);
 
   const syncHeadlineToVideo = (event) => {
     setMessageIndex(getMessageIndex(event.currentTarget.currentTime));
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+
+    if (!audio) return;
+
+    if (audio.paused) {
+      audio.play().catch(() => setIsMusicPlaying(false));
+    } else {
+      audio.pause();
+    }
   };
 
   return (
@@ -71,6 +114,41 @@ export default function Hero() {
           </span>
         </h1>
       </div>
+
+      <audio
+        ref={audioRef}
+        src="/Instrumental_Song_Ringtone.mp3"
+        autoPlay
+        loop
+        preload="auto"
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+      />
+
+      <button
+        type="button"
+        className={`${styles.musicControl} ${isMusicPlaying ? styles.musicPlaying : ''}`}
+        onClick={toggleMusic}
+        aria-label={isMusicPlaying ? 'Pause background music' : 'Play background music'}
+        aria-pressed={isMusicPlaying}
+        title={isMusicPlaying ? 'Pause music' : 'Play music'}
+      >
+        <svg
+          className={styles.musicIcon}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18V5l10-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="16" cy="16" r="3" />
+          {!isMusicPlaying && <path d="M4 4l16 16" />}
+        </svg>
+      </button>
     </section>
   );
 }

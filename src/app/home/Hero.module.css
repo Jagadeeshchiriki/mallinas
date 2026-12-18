@@ -100,6 +100,45 @@
   animation: headlineReveal 600ms 90ms ease both;
 }
 
+.musicControl {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  z-index: 3;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: rgba(14, 10, 8, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.musicControl:hover {
+  background: rgba(14, 10, 8, 0.62);
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.06);
+}
+
+.musicControl:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.musicIcon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.musicPlaying .musicIcon {
+  animation: musicPulse 1.5s ease-in-out infinite;
+}
+
 @keyframes headlineReveal {
   from {
     opacity: 0;
@@ -109,6 +148,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes musicPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
   }
 }
 
@@ -133,7 +183,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .headlineLine1,
-  .headlineLine2 {
+  .headlineLine2,
+  .musicPlaying .musicIcon {
     animation: none;
   }
 }
