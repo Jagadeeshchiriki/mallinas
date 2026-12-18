@@ -10,8 +10,10 @@ const REASONS = [
   'Naturally grown cacao under coconut palms, with fallen leaves nourishing the soil.',
   'Made from cacao beans harvested from 20-year-old trees.',
   'Single-estate cacao grown with care in the Godavari region.',
-  'No unnecessary fillers, palm oil, or artificial complexity.',
-  'Stone-ground slowly for a smooth texture and honest flavor.',
+  'Grown naturally without the use of harmful chemicals.',
+  'Natural cocoa butter preserved to retain its richness and goodness.',
+  'Earthworms naturally enrich the soil and improve its fertility.',
+  'Carefully roasted cacao beans to bring out their natural aroma and flavor.',
   'Crafted in small batches with quality at the center of every bar.',
 ];
 

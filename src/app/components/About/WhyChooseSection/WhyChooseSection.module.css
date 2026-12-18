@@ -121,6 +121,40 @@
   letter-spacing: -0.02em;
 }
 
+@media (min-width: 901px) and (max-width: 1600px) {
+  .inner {
+    width: calc(100% - clamp(3rem, 6vw, 6rem));
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .visuals {
+    flex-basis: 50%;
+    height: clamp(24rem, 38vw, 36rem);
+  }
+
+  .primaryFrame {
+    top: 5%;
+    left: 8%;
+    width: 52%;
+    height: auto;
+    aspect-ratio: 1122 / 1402;
+  }
+
+  .secondaryFrame {
+    top: 10%;
+    right: 3%;
+    left: auto;
+    width: 48%;
+    height: auto;
+    aspect-ratio: 1054 / 1492;
+  }
+
+  .image {
+    object-fit: cover;
+    transform: none;
+  }
+}
+
 @media (max-width: 900px) {
   .inner {
     width: calc(100% - 3rem);
@@ -134,31 +168,38 @@
   .visuals {
     flex-basis: auto;
     width: 100%;
-    height: 58vw;
+    height: clamp(19rem, 68vw, 34rem);
     margin-top: 4vw;
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: center;
+    display: block;
   }
 
   .primaryFrame,
   .secondaryFrame {
-    position: relative;
-    top: auto;
-    right: auto;
-    left: auto;
-    flex: 0 0 48%;
-    width: 48%;
-    height: 88%;
+    position: absolute;
+    flex: none;
+    height: auto;
   }
 
   .primaryFrame {
-    margin-left: -8%;
+    top: 3%;
+    left: 10%;
+    width: 44%;
+    aspect-ratio: 1122 / 1402;
+    margin-left: 0;
   }
 
   .secondaryFrame {
-    margin-top: 7%;
+    top: 13%;
+    right: 8%;
+    left: auto;
+    width: 40%;
+    aspect-ratio: 1054 / 1492;
+    margin-top: 0;
+  }
+
+  .image {
+    object-fit: cover;
+    transform: none;
   }
 
   .content h2 {
@@ -172,7 +213,7 @@
   }
 
   .visuals {
-    height: 58vw;
+    height: max(19rem, 72vw);
   }
 
   .primaryFrame,
@@ -180,10 +221,6 @@
     padding: 0.5rem;
   }
 
-  .primaryFrame,
-  .secondaryFrame {
-    width: 48%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

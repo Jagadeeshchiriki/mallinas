@@ -8,7 +8,7 @@ import styles from './ExperienceProposalsSection.module.css';
 const EXPERIENCES = [
   {
     id: 'cacao-grove',
-    title: 'Walk the Cacao Grove',
+    title: 'Walk in the Cacao Grove',
     experience:
       'Step beneath the estate canopy, meet cacao at the tree, and learn how soil, shade, and patience farming shape every harvest.',
     includes:
