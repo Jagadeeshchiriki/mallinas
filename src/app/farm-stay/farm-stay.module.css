@@ -16,9 +16,9 @@
   margin: 0 0 2rem;
   color: #242222;
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-size: clamp(2.4rem, 4.3vw, 4.25rem);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   text-transform: capitalize;
   text-wrap: balance;
@@ -142,7 +142,7 @@
   }
 
   .intro h1 {
-    font-size: clamp(2.7rem, 12vw, 4.25rem);
+    font-size: clamp(2.2rem, 9vw, 3.25rem);
   }
 
   .experiences {

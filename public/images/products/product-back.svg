@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Mallinas Chocolates product back</title>
+  <desc id="desc">Cream product information panel with Mallinas Chocolates branding, ingredients, storage and origin details.</desc>
+  <rect width="1200" height="1200" fill="#f8f0df"/>
+  <rect x="58" y="58" width="1084" height="1084" rx="18" fill="none" stroke="#8e6d48" stroke-width="3"/>
+  <g fill="#39180d" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="142" font-size="52" font-weight="700" letter-spacing="3">MALLINAS</text>
+    <text x="600" y="188" font-size="22" font-weight="700" letter-spacing="10">CHOCOLATES</text>
+    <path d="M510 230h180" stroke="#a7845e" stroke-width="2"/>
+    <text x="600" y="292" font-size="48" font-weight="700" letter-spacing="4">PRODUCT INFORMATION</text>
+  </g>
+  <g fill="#351b12" font-family="Arial, sans-serif">
+    <text x="110" y="390" font-size="28" font-weight="700" letter-spacing="2">INGREDIENTS</text>
+    <text x="110" y="438" font-size="25">Cocoa mass, cocoa butter and carefully selected ingredients.</text>
+    <text x="110" y="478" font-size="25">Made in small batches for a smooth, balanced finish.</text>
+    <path d="M110 525h980" stroke="#a7845e" stroke-width="2"/>
+    <text x="110" y="590" font-size="28" font-weight="700" letter-spacing="2">STORAGE</text>
+    <text x="110" y="638" font-size="25">Store in a cool, dry and hygienic place away from sunlight.</text>
+    <text x="110" y="678" font-size="25">Recommended storage temperature: 16°C – 22°C.</text>
+    <path d="M110 725h980" stroke="#a7845e" stroke-width="2"/>
+    <text x="110" y="790" font-size="28" font-weight="700" letter-spacing="2">ALLERGEN ADVICE</text>
+    <text x="110" y="838" font-size="25">Manufactured in a facility that also handles milk and nuts.</text>
+    <path d="M110 885h980" stroke="#a7845e" stroke-width="2"/>
+    <text x="110" y="950" font-size="28" font-weight="700" letter-spacing="2">ORIGIN</text>
+    <text x="110" y="998" font-size="25">Handcrafted with cacao from the Godavari region, India.</text>
+    <text x="110" y="1066" font-size="22" fill="#765a3d">Mallinas Chocolates · Farm to Bar · Made in India</text>
+  </g>
+</svg>

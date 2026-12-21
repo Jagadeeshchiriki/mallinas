@@ -3,7 +3,7 @@ import Image from 'next/image';
 import stayImage from '../../../public/images/farmstay/stay.png';
 import poolImage from '../../../public/images/farmstay/pool.png';
 import hallImage from '../../../public/images/farmstay/functionhall.png';
-import farmImage from '../../../public/images/farmstay/explorefarm.png';
+import farmImage from '../../../public/images/farmstay/explorefarm1.png';
 import chocolateImage from '../../../public/images/farmstay/chocolatemaking1.png';
 
 import Reveal from './Reveal';

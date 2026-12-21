@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+  <title id="title">Nutrition information</title>
+  <desc id="desc">Approximate nutrition values per 100 grams.</desc>
+  <rect width="1254" height="1254" fill="#fbf4e6"/>
+  <g fill="#2b1209" font-family="Arial, sans-serif">
+    <text x="627" y="138" text-anchor="middle" font-size="88" font-weight="800" letter-spacing="7">NUTRITION INFORMATION</text>
+    <text x="627" y="210" text-anchor="middle" font-size="48">(Per 100g Approx.)</text>
+    <path d="M95 251h480M679 251h480" stroke="#ad8a61" stroke-width="2"/>
+    <g transform="translate(627 251)" fill="#ad8a61">
+      <path d="M0-18c9 11 10 21 0 35-10-14-9-24 0-35Z"/>
+      <path d="M-4 2c-17-12-29-11-41 1 17 10 29 9 41-1Zm8 0c17-12 29-11 41 1-17 10-29 9-41-1Z"/>
+    </g>
+    <g font-size="47">
+      <text x="110" y="353">Energy (kcal)</text><text x="1148" y="353" text-anchor="end">607 kcal</text>
+      <text x="110" y="452">Total Fat (g)</text><text x="1148" y="452" text-anchor="end">43.7 g</text>
+      <text x="110" y="551">Saturated Fat (g)</text><text x="1148" y="551" text-anchor="end">26.5 g</text>
+      <text x="110" y="650">Trans Fat (g)</text><text x="1148" y="650" text-anchor="end">0 g</text>
+      <text x="110" y="749">Total Carbohydrate (g)</text><text x="1148" y="749" text-anchor="end">45.1 g</text>
+      <text x="110" y="848">Total Sugars (g)</text><text x="1148" y="848" text-anchor="end">37.6 g</text>
+      <text x="110" y="947">Added Sugars (g)</text><text x="1148" y="947" text-anchor="end">30.0 g</text>
+      <text x="110" y="1046">Protein (g)</text><text x="1148" y="1046" text-anchor="end">8.2 g</text>
+      <text x="110" y="1145">Sodium (mg)</text><text x="1148" y="1145" text-anchor="end">70 mg</text>
+    </g>
+    <g stroke="#9f7c54" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round">
+      <path d="M95 383h1064M95 482h1064M95 581h1064M95 680h1064M95 779h1064M95 878h1064M95 977h1064M95 1076h1064"/>
+    </g>
+    <text x="627" y="1219" text-anchor="middle" font-size="28">*Approximate values</text>
+  </g>
+</svg>

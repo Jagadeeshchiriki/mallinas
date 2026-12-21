@@ -32,6 +32,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <ProductDetail
+      key={product.id}
       product={product}
       description={getProductDescription(product)}
       relatedProducts={relatedProducts}

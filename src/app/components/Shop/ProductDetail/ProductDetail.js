@@ -30,6 +30,21 @@ export default function ProductDetail({ product, description, relatedProducts })
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const [addedRelatedProductId, setAddedRelatedProductId] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const productImages = [
+    { src: product.image, label: 'Front', alt: `${product.name} front` },
+    {
+      src: '/images/products/product-back2.png',
+      label: 'Back',
+      alt: `${product.name} product information`,
+    },
+    {
+      src: '/images/products/nutrition-information.png',
+      label: 'Nutrition',
+      alt: `${product.name} nutrition information`,
+    },
+  ];
+  const activeImage = productImages[activeImageIndex];
 
   const handleAddToCart = () => {
     for (let item = 0; item < quantity; item += 1) {
@@ -69,13 +84,43 @@ export default function ProductDetail({ product, description, relatedProducts })
         <div className={styles.mediaColumn}>
           <div className={styles.mainImage}>
             <Image
-              src={product.image}
-              alt={product.name}
+              key={`${product.id}-${activeImageIndex}`}
+              src={activeImage.src}
+              alt={activeImage.alt}
               fill
               priority
               sizes="(max-width: 900px) 100vw, 50vw"
               className={styles.productImage}
+              unoptimized={typeof activeImage.src === 'string' && activeImage.src.endsWith('.svg')}
             />
+          </div>
+
+          <div className={styles.thumbnailList} aria-label={`${product.name} images`}>
+            {productImages.map((image, index) => {
+              const isActive = index === activeImageIndex;
+
+              return (
+                <button
+                  type="button"
+                  key={image.label}
+                  className={`${styles.thumbnailButton} ${isActive ? styles.thumbnailButtonActive : ''}`}
+                  onClick={() => setActiveImageIndex(index)}
+                  aria-label={`Show ${image.label.toLowerCase()} image`}
+                  aria-pressed={isActive}
+                >
+                  <span className={styles.thumbnailImage}>
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      unoptimized={typeof image.src === 'string' && image.src.endsWith('.svg')}
+                    />
+                  </span>
+                  <span>{image.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
