@@ -278,8 +278,53 @@
 
 /* Map Section */
 .mapSection {
-  padding: var(--space-lg) 0 var(--space-4xl);
+  padding: clamp(3rem, 6vw, 6rem) 0 var(--space-4xl);
   background: var(--color-cream);
+}
+
+.mapLayout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.72fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  width: min(calc(100% - 2.5rem), 88rem);
+  margin: 0 auto;
+}
+
+.mapIntro {
+  max-width: 25rem;
+}
+
+.mapIntro > span {
+  display: block;
+  margin-bottom: 1rem;
+  color: #5a774f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mapIntro h2 {
+  margin: 0 0 1.25rem;
+  color: #242222;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 3.7vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.mapIntro h2 span {
+  white-space: nowrap;
+}
+
+.mapIntro p {
+  margin: 0;
+  color: var(--color-dark-soft);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.7;
 }
 
 .mapWrapper {
@@ -413,6 +458,15 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+  .mapLayout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .mapIntro {
+    max-width: 32rem;
+  }
+
   .faqGrid {
     grid-template-columns: 1fr;
   }

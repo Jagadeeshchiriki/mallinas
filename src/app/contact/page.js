@@ -68,7 +68,15 @@ export default function ContactPage() {
       </section>
 
       <section className={styles.mapSection} aria-label="Mallinas Chocolates location">
-        <ContactMap />
+        <div className={styles.mapLayout}>
+          <div className={styles.mapIntro}>
+            <h2><span>Find Your Way</span>{' '}<span>to Mallinas</span></h2>
+            <p>
+              Follow the highlighted route on the map to reach us with ease.
+            </p>
+          </div>
+          <ContactMap />
+        </div>
       </section>
     </>
   );

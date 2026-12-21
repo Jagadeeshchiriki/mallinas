@@ -13,11 +13,11 @@ export default function ContactMap() {
       aria-label="Open Mallinas Chocolates location in Google Maps"
     >
       <Image
-        src="/images/contact/mallinas-route-map2.png"
+        src="/images/contact/mallinas-route-map1.png"
         alt="Illustrated route from Main Road to Mallinas Chocolates"
-        width={1412}
-        height={1114}
-        sizes="(max-width: 700px) calc(100vw - 2rem), min(94vw, 1600px)"
+        width={1478}
+        height={1064}
+        sizes="(max-width: 900px) calc(100vw - 2.5rem), 58vw"
         className={styles.mapImage}
       />
 
