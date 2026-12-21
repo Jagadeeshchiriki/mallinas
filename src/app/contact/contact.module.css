@@ -136,19 +136,41 @@
 
 .detailIcon {
   display: inline-flex;
-  width: 2rem;
-  height: 2rem;
-  color: #232222;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex: 0 0 3.75rem;
+  border: 1px solid rgba(71, 104, 59, 0.18);
+  border-radius: 50%;
+  background: #e8f3e3;
+  color: #45683b;
+  box-shadow: 0 0.5rem 1.25rem rgba(55, 86, 45, 0.1);
+  transition: background-color 200ms ease, color 200ms ease,
+    transform 200ms ease, box-shadow 200ms ease;
 }
 
 .detailIcon svg {
-  width: 100%;
-  height: 100%;
+  width: 1.55rem;
+  height: 1.55rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.detailItem:hover .detailIcon,
+.detailItem:focus-visible .detailIcon {
+  background: #dcecd5;
+  color: #36582d;
+  box-shadow: 0 0.75rem 1.5rem rgba(55, 86, 45, 0.16);
+  transform: translateY(-2px);
+}
+
+.detailItem:focus-visible {
+  outline: 2px solid #6f9364;
+  outline-offset: 0.35rem;
 }
 
 /* Contact Form */

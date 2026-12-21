@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from 'react';
 import Image from 'next/image';
 import styles from './FarmEscapeSection.module.css';
 import stayImage from '../../../../../public/images/home/farmtoescape/stayhome2.png';
-import diningImage from '../../../../../public/images/home/farmtoescape/farmdining3.png';
+import diningImage from '../../../../../public/images/home/farmtoescape/farmdining.jpg';
 import trailsImage from '../../../../../public/images/home/farmtoescape/canopy.png';
 import experienceImage from '../../../../../public/images/home/farmtoescape/chocolate2.png';
 import poolImage from '../../../../../public/images/home/farmtoescape/poolside1.png';

@@ -4,7 +4,7 @@ import stayImage from '../../../public/images/farmstay/stay.png';
 import poolImage from '../../../public/images/farmstay/pool.png';
 import hallImage from '../../../public/images/farmstay/functionhall.png';
 import farmImage from '../../../public/images/farmstay/explorefarm.png';
-import chocolateImage from '../../../public/images/farmstay/chocolatemaking.png';
+import chocolateImage from '../../../public/images/farmstay/chocolatemaking1.png';
 
 import Reveal from './Reveal';
 import styles from './farm-stay.module.css';

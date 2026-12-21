@@ -2,8 +2,7 @@
   position: relative;
   display: block;
   width: min(94vw, 1600px);
-  aspect-ratio: 3 / 2;
-  max-height: 43rem;
+  height: min(58vw, 68svh, 40rem);
   margin: 0 auto;
   overflow: hidden;
   background: #fffaf3;
@@ -12,8 +11,10 @@
 }
 
 .mapImage {
-  object-fit: cover;
-  object-position: center;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), filter 250ms ease;
 }
 
@@ -27,101 +28,56 @@
   outline-offset: 5px;
 }
 
-.marker {
+.mapHotspot {
   position: absolute;
-  left: 37.15%;
-  top: 44.5%;
-  z-index: 2;
-  width: clamp(2.25rem, 3.5vw, 3.4rem);
-  height: clamp(3rem, 4.5vw, 4.4rem);
-  color: #1d1b1b;
-  filter: drop-shadow(0 0.4rem 0.4rem rgba(39, 37, 37, 0.28));
-  transform: translate(-50%, -88%);
-  transform-origin: 50% 88%;
-  animation: markerFloat 2.4s ease-in-out infinite;
+  left: 61%;
+  top: 13.5%;
+  width: clamp(3.5rem, 8vw, 7rem);
+  height: clamp(4.5rem, 12vw, 10rem);
+  transform: translate(-50%, -35%);
 }
 
-.marker svg {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.marker path {
-  fill: currentColor;
-  stroke: #ffffff;
-  stroke-width: 1.1;
-}
-
-.marker circle {
-  fill: #fffaf3;
-}
-
-.markerPulse {
+.mapLabel {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 1.25rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: rgba(41, 39, 39, 0.32);
-  transform: translateX(-50%);
-  animation: markerPulse 2.4s ease-out infinite;
-}
-
-.markerLabel {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.65rem);
-  padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(38, 36, 34, 0.12);
-  background: rgba(255, 252, 246, 0.97);
-  color: #2d2b2a;
+  left: calc(100% + 0.65rem);
+  top: 50%;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 0.35rem;
+  background: #71320f;
+  color: #ffffff;
   font-family: var(--font-body);
-  font-size: clamp(0.68rem, 1vw, 0.86rem);
-  font-weight: 400;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 0.6rem 1.5rem rgba(33, 32, 31, 0.14);
+  box-shadow: 0 0.6rem 1.5rem rgba(48, 30, 20, 0.32);
   opacity: 0;
-  transform: translate(-50%, 0.4rem);
+  transform: translate(0.4rem, -50%);
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
-.mapLink:hover .markerLabel,
-.mapLink:focus-visible .markerLabel {
+.mapHotspot:hover .mapLabel,
+.mapLink:focus-visible .mapLabel {
   opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-@keyframes markerFloat {
-  0%,
-  100% { transform: translate(-50%, -88%) translateY(0); }
-  50% { transform: translate(-50%, -88%) translateY(-4px); }
-}
-
-@keyframes markerPulse {
-  0% {
-    opacity: 0.8;
-    transform: translateX(-50%) scale(0.65);
-  }
-  75%,
-  100% {
-    opacity: 0;
-    transform: translateX(-50%) scale(1.65);
-  }
+  transform: translate(0, -50%);
 }
 
 @media (max-width: 700px) {
   .mapLink {
     width: calc(100% - 2rem);
-    aspect-ratio: 4 / 3;
+    height: min(72vw, 55svh, 30rem);
   }
 
-  .mapImage {
-    object-position: 38% center;
+  .mapLabel {
+    left: 50%;
+    top: calc(100% + 0.35rem);
+    transform: translate(-50%, 0.35rem);
+  }
+
+  .mapHotspot:hover .mapLabel,
+  .mapLink:focus-visible .mapLabel {
+    transform: translate(-50%, 0);
   }
 }
 
@@ -130,8 +86,4 @@
     transition: none;
   }
 
-  .marker,
-  .markerPulse {
-    animation: none;
-  }
 }

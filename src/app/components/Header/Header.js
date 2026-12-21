@@ -48,11 +48,6 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
   // Handle escape key to close mobile menu
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -103,7 +98,7 @@ export default function Header() {
           </nav>
 
           {/* Header Action CTAs */}
-          <div className={styles.navActions}>
+          <div className={`${styles.navActions} ${mobileOpen ? styles.navActionsMenuOpen : ''}`}>
             <button
               type="button"
               onClick={openCart}
@@ -178,6 +173,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ''}`}
+                onClick={() => setMobileOpen(false)}
               >
                 <div className={styles.mobileNavInfo}>
                   <span className={styles.mobileNavIndex}>0{idx + 1}</span>

@@ -48,18 +48,35 @@ function getMessageIndex(currentTime) {
 export default function Hero() {
   const [messageIndex, setMessageIndex] = useState(0);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const heroRef = useRef(null);
   const audioRef = useRef(null);
+  const shouldPlayMusicRef = useRef(true);
   const activeMessage = heroMessages[messageIndex];
 
   useEffect(() => {
+    const hero = heroRef.current;
     const audio = audioRef.current;
 
-    if (!audio) return;
+    if (!hero || !audio) return;
 
-    audio.play().catch(() => {
-      // Browsers can block audible autoplay until the visitor interacts.
-      setIsMusicPlaying(false);
+    audio.volume = 0.3;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && shouldPlayMusicRef.current) {
+        audio.play().catch(() => {
+          // Browsers can block audible autoplay until the visitor interacts.
+          setIsMusicPlaying(false);
+        });
+      } else {
+        audio.pause();
+      }
+    }, {
+      threshold: 0.15,
     });
+
+    observer.observe(hero);
+
+    return () => observer.disconnect();
   }, []);
 
   const syncHeadlineToVideo = (event) => {
@@ -72,14 +89,16 @@ export default function Hero() {
     if (!audio) return;
 
     if (audio.paused) {
+      shouldPlayMusicRef.current = true;
       audio.play().catch(() => setIsMusicPlaying(false));
     } else {
+      shouldPlayMusicRef.current = false;
       audio.pause();
     }
   };
 
   return (
-    <section className={styles.heroSection}>
+    <section ref={heroRef} className={styles.heroSection}>
       {/* Full-bleed Continuous Background Video */}
       <div className={styles.videoWrapper}>
         <video
@@ -118,7 +137,6 @@ export default function Hero() {
       <audio
         ref={audioRef}
         src="/Instrumental_Song_Ringtone.mp3"
-        autoPlay
         loop
         preload="auto"
         onPlay={() => setIsMusicPlaying(true)}
